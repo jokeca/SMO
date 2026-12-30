@@ -1,0 +1,419 @@
+{
+  "sector_bytes": 512,
+  "op_write": 0,
+  "op_read": 1,
+  "selected_records": "Full selected windows in source order",
+  "sources": {
+    "lun1": {
+      "trace": "lun1",
+      "family": "LUN",
+      "display": "LUN 1",
+      "source_path": "sortedTrace/1617_1.csv",
+      "source_sha256": "e3c3cfb07c2e6f8c5c4e53773a4b316dc7acfae1e3e6bf332e1e4b9f271c24b0",
+      "source_bytes": 16420192,
+      "tick_ns": 1,
+      "source_device": 1,
+      "first_source_tick": 1455609600528340224,
+      "last_source_tick": 1455613199929785088,
+      "duration_ns": 3599401444864,
+      "requests": 441199,
+      "reads": 180571,
+      "writes": 260628,
+      "read_bytes": 4356393472,
+      "write_bytes": 2139208704,
+      "address_mode": "block_compact",
+      "mapping": {
+        "file": "lun1_original_blocks.txt",
+        "sha256": "21e349f23532293f1529679adf83b0203f6b46278a0d8e4bf344f6d2dbf5f4a4",
+        "touched_blocks": 20702,
+        "sectors_per_block": 18432
+      },
+      "variants": {
+        "native": {
+          "file": "lun1_native.trace",
+          "sha256": "4ea691db5d46ba88230cfe98b62a3926753bd11b61bfb003c679170687f9b929",
+          "bytes": 13084993,
+          "last_arrival_ns": 3599401444864,
+          "offered_mean_iops": 122.57538003424074
+        },
+        "40k": {
+          "file": "lun1_40k.trace",
+          "sha256": "c1ed8a6836d8377ca81da6840606bcdfcd01daadd42b873853acab184174183c",
+          "bytes": 11899261,
+          "last_arrival_ns": 11029950000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "lun2": {
+      "trace": "lun2",
+      "family": "LUN",
+      "display": "LUN 2",
+      "source_path": "sortedTrace/1617_2.csv",
+      "source_sha256": "3e5ae5590211dacfd32c7b8cf7eeef78c59bdc6192d57f0bebb05cd841fef678",
+      "source_bytes": 25164590,
+      "tick_ns": 1,
+      "source_device": 2,
+      "first_source_tick": 1455609600546084864,
+      "last_source_tick": 1455613199943328000,
+      "duration_ns": 3599397243136,
+      "requests": 672580,
+      "reads": 332336,
+      "writes": 340244,
+      "read_bytes": 8918375936,
+      "write_bytes": 2996476928,
+      "address_mode": "block_compact",
+      "mapping": {
+        "file": "lun2_original_blocks.txt",
+        "sha256": "077f9e77acb64de1937606abf6b8afc1b7bea44dc44dee768312251041db6d9c",
+        "touched_blocks": 36789,
+        "sectors_per_block": 18432
+      },
+      "variants": {
+        "native": {
+          "file": "lun2_native.trace",
+          "sha256": "5c17995553eb16ec8b523c2cb6f1fdd2e6255a04104e04db861a81ac9ca0424f",
+          "bytes": 20104303,
+          "last_arrival_ns": 3599397243136,
+          "offered_mean_iops": 186.85878622666579
+        },
+        "40k": {
+          "file": "lun2_40k.trace",
+          "sha256": "be1c5c2a06dec0915f1fea2f5493d7497df1937230280dd9df4b9ee0ae9ebb96",
+          "bytes": 18543506,
+          "last_arrival_ns": 16814475000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "lun4": {
+      "trace": "lun4",
+      "family": "LUN",
+      "display": "LUN 4",
+      "source_path": "sortedTrace/1617_4.csv",
+      "source_sha256": "0ff02e933d3429a454fc4b38129264d6117eb3c63b0f3c5008f31161b589cfb0",
+      "source_bytes": 36130430,
+      "tick_ns": 1,
+      "source_device": 4,
+      "first_source_tick": 1455609600084354048,
+      "last_source_tick": 1455613193301768960,
+      "duration_ns": 3593217414912,
+      "requests": 966916,
+      "reads": 652785,
+      "writes": 314131,
+      "read_bytes": 15161344512,
+      "write_bytes": 3469812736,
+      "address_mode": "block_compact",
+      "mapping": {
+        "file": "lun4_original_blocks.txt",
+        "sha256": "9bd58e32f6bcd275b12b6e6aa55750fe6ce776e21ca68459ebbd1c3fecc3e158",
+        "touched_blocks": 39089,
+        "sectors_per_block": 18432
+      },
+      "variants": {
+        "native": {
+          "file": "lun4_native.trace",
+          "sha256": "4cfbe31896990311df55e567bfd4613dec45c5cdff97d3a7e8672d2a81ae86b6",
+          "bytes": 29070511,
+          "last_arrival_ns": 3593217414912,
+          "offered_mean_iops": 269.0944878501543
+        },
+        "40k": {
+          "file": "lun4_40k.trace",
+          "sha256": "599f3afb6f3a3a60524b800c950a3a9770c89fcec9fd4b10e8f9b0ed05b104ab",
+          "bytes": 27008086,
+          "last_arrival_ns": 24172875000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "msrc_hm1": {
+      "trace": "msrc_hm1",
+      "family": "MSRC",
+      "display": "hm_1",
+      "source_path": "verified_sources/hm_1.trace",
+      "source_sha256": "fa8ac3e4df568595b52d3327bc17dee250af1fdd307b9b6e88fd7afd1fcbb37b",
+      "source_bytes": 19912603,
+      "tick_ns": 100,
+      "source_device": 1,
+      "first_source_tick": 128166477394345573,
+      "last_source_tick": 128172433230933486,
+      "duration_ns": 595583658791300,
+      "requests": 609311,
+      "reads": 580896,
+      "writes": 28415,
+      "read_bytes": 8878785024,
+      "write_bytes": 580831744,
+      "address_mode": "original",
+      "mapping": null,
+      "variants": {
+        "native": {
+          "file": "msrc_hm1_native.trace",
+          "sha256": "cd76593e91a84de3758d15e849400a8f6df476232fafe13eb459efc75006a097",
+          "bytes": 18073528,
+          "last_arrival_ns": 595583658791300,
+          "offered_mean_iops": 1.0230468734426945
+        },
+        "40k": {
+          "file": "msrc_hm1_40k.trace",
+          "sha256": "2d78b993c3baef8800c216f7daa4a260d48f0e1171468dac733ffff7851391e4",
+          "bytes": 15458459,
+          "last_arrival_ns": 15232750000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "msrc_mds1": {
+      "trace": "msrc_mds1",
+      "family": "MSRC",
+      "display": "mds_1",
+      "source_path": "sortedTrace/mds_1.csv",
+      "source_sha256": "6cfdb4b4d636925fbeffb887a00adba72af2f9c022d951737e39a37f6995ad3c",
+      "source_bytes": 61517722,
+      "tick_ns": 100,
+      "source_device": 1,
+      "first_source_tick": 128166386785550375,
+      "last_source_tick": 128172388368991460,
+      "duration_ns": 600158344108500,
+      "requests": 1637711,
+      "reads": 1521035,
+      "writes": 116676,
+      "read_bytes": 93599355392,
+      "write_bytes": 1653987328,
+      "address_mode": "original",
+      "mapping": null,
+      "variants": {
+        "native": {
+          "file": "msrc_mds1_native.trace",
+          "sha256": "ebdec00bc8ffdf7fc6b9993b15eac8072129116e7a96190bc4dd17990586bf0f",
+          "bytes": 54790771,
+          "last_arrival_ns": 600158344108500,
+          "offered_mean_iops": 2.7287965185799794
+        },
+        "40k": {
+          "file": "msrc_mds1_40k.trace",
+          "sha256": "065d05fa52f9f3799e6cf8a58e5c95988fb9237d984b4608ef100850b8746ba2",
+          "bytes": 48207481,
+          "last_arrival_ns": 40942750000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "msrc_rsrch2": {
+      "trace": "msrc_rsrch2",
+      "family": "MSRC",
+      "display": "rsrch_2",
+      "source_path": "sortedTrace/rsrch_2.csv",
+      "source_sha256": "e1dd4003291c28d1e5d8d2944b285fe002bbd3a6af131898cdc786e1a300f17c",
+      "source_bytes": 7151108,
+      "tick_ns": 100,
+      "source_device": 2,
+      "first_source_tick": 128166481159075336,
+      "last_source_tick": 128172340011652455,
+      "duration_ns": 585885257711900,
+      "requests": 207587,
+      "reads": 136364,
+      "writes": 71223,
+      "read_bytes": 558546944,
+      "write_bytes": 310063104,
+      "address_mode": "original",
+      "mapping": null,
+      "variants": {
+        "native": {
+          "file": "msrc_rsrch2_native.trace",
+          "sha256": "7abb9f4fb3ea1e061e194bf630eb25b564899c0d470b6c5c8f1998fa2e7d6f49",
+          "bytes": 6163428,
+          "last_arrival_ns": 585885257711900,
+          "offered_mean_iops": 0.3543116971584173
+        },
+        "40k": {
+          "file": "msrc_rsrch2_40k.trace",
+          "sha256": "d33c7b13916a151364526c3a0584b9f8632791a4548f842ea1fa200869d8bc2b",
+          "bytes": 5125500,
+          "last_arrival_ns": 5189650000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "msrc_web1": {
+      "trace": "msrc_web1",
+      "family": "MSRC",
+      "display": "web_1",
+      "source_path": "sortedTrace/web_1.csv",
+      "source_sha256": "679befe40fb92dcd5cbdc266c050229bbdd41c83e837cf2084cc2951ff0a15d3",
+      "source_bytes": 5666616,
+      "tick_ns": 100,
+      "source_device": 1,
+      "first_source_tick": 128166386724652876,
+      "last_source_tick": 128172432021628390,
+      "duration_ns": 604529697551400,
+      "requests": 160891,
+      "reads": 87058,
+      "writes": 73833,
+      "read_bytes": 4092185600,
+      "write_bytes": 696815104,
+      "address_mode": "original",
+      "mapping": null,
+      "variants": {
+        "native": {
+          "file": "msrc_web1_native.trace",
+          "sha256": "028f49ae2336247023691a79450fa053fa14c4bbdbfeff6a2e32ed008e2d8e81",
+          "bytes": 5007603,
+          "last_arrival_ns": 604529697551400,
+          "offered_mean_iops": 0.26614077133294245
+        },
+        "40k": {
+          "file": "msrc_web1_40k.trace",
+          "sha256": "8e640a4344b3bfbb620228b132e751c2d816e45897dde7ef8e88a537af644b93",
+          "bytes": 4134159,
+          "last_arrival_ns": 4022250000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "ali13": {
+      "trace": "ali13",
+      "family": "Alibaba",
+      "display": "Ali 13",
+      "source_path": "24hour_200G/Ali_24h_13",
+      "source_sha256": "23e4d39bf69272aef000b9b1c62d06a9b84999d7f5aca14f050a7e126081b446",
+      "source_bytes": 14591215,
+      "tick_ns": 1,
+      "source_device": 0,
+      "first_source_tick": 0,
+      "last_source_tick": 86398614603000,
+      "duration_ns": 86398614603000,
+      "requests": 468242,
+      "reads": 4718,
+      "writes": 463524,
+      "read_bytes": 24416256,
+      "write_bytes": 16148000768,
+      "address_mode": "original",
+      "mapping": null,
+      "variants": {
+        "native": {
+          "file": "ali13_native.trace",
+          "sha256": "23e4d39bf69272aef000b9b1c62d06a9b84999d7f5aca14f050a7e126081b446",
+          "bytes": 14591215,
+          "last_arrival_ns": 86398614603000,
+          "offered_mean_iops": 5.419542919195621
+        },
+        "40k": {
+          "file": "ali13_40k.trace",
+          "sha256": "eef3daede4c2eeffadfd54acdf57edff2ceb51b8fd203a0b75010843c4920c69",
+          "bytes": 12800812,
+          "last_arrival_ns": 11706025000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "ali44": {
+      "trace": "ali44",
+      "family": "Alibaba",
+      "display": "Ali 44",
+      "source_path": "trace/44_0_24.csv",
+      "source_sha256": "8adace74f5b16413f4a5ffbe99fe04c56396814e4333fe993825891aff1fe549",
+      "source_bytes": 4579167,
+      "tick_ns": 1,
+      "source_device": 0,
+      "first_source_tick": 0,
+      "last_source_tick": 86383673992000,
+      "duration_ns": 86383673992000,
+      "requests": 152454,
+      "reads": 79273,
+      "writes": 73181,
+      "read_bytes": 2755891712,
+      "write_bytes": 1951235072,
+      "address_mode": "original",
+      "mapping": null,
+      "variants": {
+        "native": {
+          "file": "ali44_native.trace",
+          "sha256": "8adace74f5b16413f4a5ffbe99fe04c56396814e4333fe993825891aff1fe549",
+          "bytes": 4579167,
+          "last_arrival_ns": 86383673992000,
+          "offered_mean_iops": 1.764835795408733
+        },
+        "40k": {
+          "file": "ali44_40k.trace",
+          "sha256": "5ff52d5f3955a3def0fea90924ab1897fe70bfac2b8483d160a809ad4a5d8557",
+          "bytes": 3888290,
+          "last_arrival_ns": 3811325000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "ali221": {
+      "trace": "ali221",
+      "family": "Alibaba",
+      "display": "Ali 221",
+      "source_path": "24hour_200G/Ali_24h_221",
+      "source_sha256": "0d8ad4bfe2a44599f5e7ad7c442de603a7fca6bb905ac19b05def5b7b46cc002",
+      "source_bytes": 14100493,
+      "tick_ns": 1,
+      "source_device": 0,
+      "first_source_tick": 0,
+      "last_source_tick": 86399517488000,
+      "duration_ns": 86399517488000,
+      "requests": 437093,
+      "reads": 140152,
+      "writes": 296941,
+      "read_bytes": 52478144512,
+      "write_bytes": 97669861376,
+      "address_mode": "original",
+      "mapping": null,
+      "variants": {
+        "native": {
+          "file": "ali221_native.trace",
+          "sha256": "0d8ad4bfe2a44599f5e7ad7c442de603a7fca6bb905ac19b05def5b7b46cc002",
+          "bytes": 14100493,
+          "last_arrival_ns": 86399517488000,
+          "offered_mean_iops": 5.058963437622294
+        },
+        "40k": {
+          "file": "ali221_40k.trace",
+          "sha256": "2514bc905da7d60fdaeaf4c9d817c8d2c3fbbe1ee793af9e786a9f796e40936e",
+          "bytes": 12403701,
+          "last_arrival_ns": 10927300000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    },
+    "ali569": {
+      "trace": "ali569",
+      "family": "Alibaba",
+      "display": "Ali 569",
+      "source_path": "trace/569_0_24.csv",
+      "source_sha256": "9317429f448cf7bed093d9652d84057ecaf2b2dad91e0107345c015c5cde6826",
+      "source_bytes": 2641745,
+      "tick_ns": 1,
+      "source_device": 0,
+      "first_source_tick": 0,
+      "last_source_tick": 86396854146000,
+      "duration_ns": 86396854146000,
+      "requests": 87854,
+      "reads": 16977,
+      "writes": 70877,
+      "read_bytes": 410021888,
+      "write_bytes": 548024320,
+      "address_mode": "original",
+      "mapping": null,
+      "variants": {
+        "native": {
+          "file": "ali569_native.trace",
+          "sha256": "9317429f448cf7bed093d9652d84057ecaf2b2dad91e0107345c015c5cde6826",
+          "bytes": 2641745,
+          "last_arrival_ns": 86396854146000,
+          "offered_mean_iops": 1.016854153642438
+        },
+        "40k": {
+          "file": "ali569_40k.trace",
+          "sha256": "a32a263a36f05804f25ce555f384599b910861cb9c81654615d1114a115acb06",
+          "bytes": 2260598,
+          "last_arrival_ns": 2196325000,
+          "offered_mean_iops": 40000.0
+        }
+      }
+    }
+  }
+}

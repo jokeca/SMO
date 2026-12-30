@@ -1,0 +1,17 @@
+matrix_id,chip,vendor,domain,indicator,endpoint,slice,rows,cols,n_entries,row_condition,col_condition,value_unit
+chipA_PE_DR_max_fbc_default_read,ChipA,Vendor1,PE_DR,max_fbc,default_read,slice_000,4,4,16,PE,DR,bit/KB
+chipA_PE_DR_max_fbc_bestretry_read,ChipA,Vendor1,PE_DR,max_fbc,bestretry_read,slice_000,4,4,16,PE,DR,bit/KB
+chipA_PT_RT_max_fbc_default_read_pe300,ChipA,Vendor1,PT_RT,max_fbc,default_read,pe300,4,4,16,PT,RT,bit/KB
+chipA_PT_RT_max_fbc_default_read_pe1k,ChipA,Vendor1,PT_RT,max_fbc,default_read,pe1k,4,4,16,PT,RT,bit/KB
+chipA_PT_RT_max_fbc_default_read_pe3k,ChipA,Vendor1,PT_RT,max_fbc,default_read,pe3k,4,4,16,PT,RT,bit/KB
+chipA_PT_RT_max_fbc_default_read_pe5k,ChipA,Vendor1,PT_RT,max_fbc,default_read,pe5k,4,4,16,PT,RT,bit/KB
+chipA_PT_RT_max_fbc_bestretry_read_pe300,ChipA,Vendor1,PT_RT,max_fbc,bestretry_read,pe300,4,4,16,PT,RT,bit/KB
+chipB_PT_RT_max_fbc_default_read_pe300,ChipB,Vendor1,PT_RT,max_fbc,default_read,pe300,4,4,16,PT,RT,bit/KB
+chipB_PT_RT_max_fbc_default_read_pe5k,ChipB,Vendor1,PT_RT,max_fbc,default_read,pe5k,4,4,16,PT,RT,bit/KB
+chipC_PE_DR_retry_trigger_prob_default_read,ChipC,Vendor2,PE_DR,retry_trigger_prob,default_read,slice_000,5,4,20,PE,DR,probability
+chipC_PE_DR_soft_decode_trigger_prob_bestretry_read,ChipC,Vendor2,PE_DR,soft_decode_trigger_prob,bestretry_read,slice_000,5,4,20,PE,DR,probability
+chipC_PE_DR_uecc_prob,ChipC,Vendor2,PE_DR,uecc_prob,unspecified,slice_000,5,4,20,PE,DR,probability
+chipC_PE_DR_max_fbc,ChipC,Vendor2,PE_DR,max_fbc,unspecified,slice_000,5,4,20,PE,DR,bit/KB
+chipC_PE_DR_avg_fbc,ChipC,Vendor2,PE_DR,avg_fbc,unspecified,slice_000,5,4,20,PE,DR,bit/KB
+chipC_PE_open_ratio_max_fbc,ChipC,Vendor2,PE_open_ratio,max_fbc,unspecified,slice_000,4,5,20,PE,Open_ratio,bit/KB
+chipC_PE_DR_bestretry_max_fbc_no_last_wl,ChipC,Vendor2,PE_DR,max_fbc,bestretry_read,slice_000,5,5,25,PE,DR,bit/KB

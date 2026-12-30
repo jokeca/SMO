@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "demo": {
+      "family": "synthetic",
+      "requests": 512,
+      "reads": 384,
+      "writes": 128,
+      "variants": {
+        "native": {
+          "file": "demo_native.trace",
+          "sha256": "cb44ee829829f4711a4347e513ac908b58fc54b16c75e676cd9186a9eb46878a"
+        }
+      }
+    }
+  }
+}
