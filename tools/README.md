@@ -15,6 +15,7 @@ tools/
 │   └── metrics.py                 # E_RMS^{omit} and E_max^{omit}
 └── examples/                      # Quick-start synthetic example & paper scripts
     ├── synthetic_5x4.csv          # Standalone 5x4 synthetic matrix
+    ├── reproduce_figures.py       # Source data for Figures 1–4
     ├── run_evaluation.py          # Evaluate all 16 matrices (~50% budget)
     ├── validate_two_stage.py      # Two-stage independent validation on all 16 matrices
     └── generate_validation_plan.py # Export pre-committed Stage-1/Stage-2 coordinates
@@ -26,6 +27,30 @@ tools/
 cd tools
 pip install -r requirements.txt
 ```
+
+## Reproduce Figures 1–4
+
+From the repository root, run
+
+```bash
+python3 tools/examples/reproduce_figures.py
+```
+
+The script reads the 16 measurement matrices from `data/` and writes three CSV files under `output/figures/`. Use `--out-dir` to change the destination.
+
+| File | Computation |
+| --- | --- |
+| `models_and_placement.csv` | Figures 1 and 2. Compare three models on identical coverage-aware measurements, then compare placements with the additive model fixed. |
+| `budget_curves.csv` | Figures 3 and 4. Reuse each path's prefixes across all budgets for the three representative matrices in panel order. |
+| `completion_fits.csv` | Figure 1. Selected penalty, iteration count and stopping status for each final nuclear-norm fit. |
+
+Figure 1 fits all three models on the same coverage-aware measurements. For nuclear-norm completion, each matrix uses seed 42 for the internal validation split. Select the penalty by validation RMS log error, then refit on all measured entries. The 300-iteration cap can stop a fit before it meets the tolerance.
+
+Figures 2–4 use the same randomization procedure. Each matrix uses NumPy PCG64 seeds 0–29, one per sequence. Permute all edges, build a spanning tree with Kruskal's algorithm, then reshuffle the rejected edges in encounter order using the same generator. Append them to the tree. Matrices of the same shape share paths. The budget sweep reuses these sequences, so the half-budget points agree with Figure 2.
+
+Each path is scored on its own omitted entries. The maximum deviation is `exp(max(abs(log(predicted) - log(measured)))) - 1`. Error bars and bands use one population standard deviation across paths. Their lower endpoints are clipped at zero for display. The summary gives each matrix equal weight and compares unrounded errors.
+
+Add `--compare-protocols` to write `protocol_comparison.csv`. The paper uses the `sweep` columns. The `shared` columns use one seed-42 stream in Table 1 order and keep the rejected edges in their first permutation order. This sensitivity check changes only the random baseline. In `run_evaluation.py` and `nandtools.cli sweep`, omit `--seed` for the paper procedure. An explicit `--seed 42` selects the shared stream used by earlier releases. For the shared-stream comparison, run all matrices together.
 
 ## 1. CLI Quick Start (Synthetic Example)
 

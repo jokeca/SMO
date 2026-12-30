@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Sequence, Tuple
+from typing import Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -78,9 +78,11 @@ def _svt_complete_log(
     lam: float,
     max_iter: int = 300,
     tol: float = 1e-5,
+    diagnostics: Optional[dict] = None,
 ) -> np.ndarray:
     X = np.where(mask, y_obs, np.mean(y_obs[mask]))
-    for _ in range(max_iter):
+    steps, converged = 0, False
+    for steps in range(1, max_iter + 1):
         G = np.where(mask, X - y_obs, 0.0)
         Z = X - G
         u, s, vt = np.linalg.svd(Z, full_matrices=False)
@@ -88,8 +90,11 @@ def _svt_complete_log(
         X_new = (u * s_thresh) @ vt
         if np.linalg.norm(X_new - X) <= tol * max(1.0, np.linalg.norm(X)):
             X = X_new
+            converged = True
             break
         X = X_new
+    if diagnostics is not None:
+        diagnostics.update(selected_lambda=lam, steps=steps, converged=converged)
     return X
 
 
@@ -98,8 +103,9 @@ def fit_nuclear_norm_mc(
     train_edges: Sequence[Edge],
     lambdas: Sequence[float] = (0.05, 0.1, 0.2, 0.5, 1.0, 2.0),
     seed: int = 0,
+    diagnostics: Optional[dict] = None,
 ) -> np.ndarray:
-    """Log-domain nuclear-norm regularized matrix completion with internal lambda selection."""
+    """Select lambda internally and optionally record final-fit stopping information."""
     rows, cols = values.shape
     y = np.log(values)
     mask = np.zeros((rows, cols), dtype=bool)
@@ -123,5 +129,5 @@ def fit_nuclear_norm_mc(
                 best_err = err
                 best_lam = lam
 
-    X_full = _svt_complete_log(y, mask, best_lam)
+    X_full = _svt_complete_log(y, mask, best_lam, diagnostics=diagnostics)
     return np.exp(X_full)
