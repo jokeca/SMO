@@ -1,56 +1,57 @@
-# Characterization & Validation Tools
+# Characterization & Validation Tools (`tools/`)
 
-This directory provides reproducible Python scripts for the measurement-efficient NAND flash reliability characterization workflow described in the paper:
+This directory is organized into two subdirectories:
 
-- **Coverage-aware structured measurement selection** (connected bipartite spanning tree + balanced degree coverage)
-- **Log-domain additive reconstruction** (`ln F_ij ~= mu + alpha_i + beta_j`)
-- **Baseline reconstruction models** (row/column mean imputation and log-domain nuclear-norm matrix completion)
-- **Two-stage independent validation** (disjoint Stage-1 backbone fitting and Stage-2 auditing with accept/fallback decisions)
-
-## Contents
-
-- `nand_recon.py`: Core library (data loader, placement strategies, reconstruction models, error metrics).
-- `run_evaluation.py`: Evaluates coverage-aware placement vs. 30 randomized connected sequences at ~50% budgets across all 16 matrices (Table 2, Figure 1–2).
-- `validate_two_stage.py`: Runs the two-stage independent validation protocol and reports validation-to-omission error ratios `R_E` and accept/reject decisions (Section 4).
-- `generate_validation_plan.py`: Exports concrete, pre-committed Stage-1 and Stage-2 measurement coordinates (with condition labels) for a given `matrix_id`.
-- `requirements.txt`: Minimal Python dependencies (`numpy`, `pandas`).
+```text
+tools/
+├── README.md
+├── requirements.txt
+├── nandtools/                     # Core Python package & CLI
+│   ├── __init__.py
+│   ├── cli.py                     # CLI: inspect, sweep, validate
+│   ├── data_loader.py             # Load ../data/ (16 matrices) or standalone 2D CSVs
+│   ├── patterns.py                # Coverage-aware & randomized connected sequences
+│   ├── models.py                  # Log-additive, row/col mean, nuclear-norm MC
+│   └── metrics.py                 # E_RMS^{omit} and E_max^{omit}
+└── examples/                      # Quick-start synthetic example & paper scripts
+    ├── synthetic_5x4.csv          # Standalone 5x4 synthetic matrix
+    ├── run_evaluation.py          # Evaluate all 16 matrices (~50% budget)
+    ├── validate_two_stage.py      # Two-stage independent validation on all 16 matrices
+    └── generate_validation_plan.py # Export pre-committed Stage-1/Stage-2 coordinates
+```
 
 ## Setup
 
 ```bash
+cd tools
 pip install -r requirements.txt
 ```
 
-The scripts assume the repository layout places `data/` alongside `tools/`:
+## 1. CLI Quick Start (Synthetic Example)
 
-```text
-repo/
-├── README.md
-├── data/
-├── tools/
-├── code/
-└── trace/
+Run from the `tools/` directory:
+
+```bash
+python3 -m nandtools.cli inspect examples/synthetic_5x4.csv
+python3 -m nandtools.cli sweep --matrix examples/synthetic_5x4.csv --out example_output --random-runs 30
+python3 -m nandtools.cli validate --matrix examples/synthetic_5x4.csv --out example_validation --validation-count 3
 ```
 
-If your `data/` directory is elsewhere, pass `--data-dir /path/to/data`.
+## 2. Paper Dataset Scripts (`../data/`)
 
-## Quick Start
+The examples below use three validation points. Use `--val-k 5` for the validation ratios in Figure 8. The holdout must contain at least one validation point.
 
-Run these commands from `tools/`. See the [project README](../README.md) for equivalent commands from the repository root.
+Run from the `tools/` directory:
 
-### 1. Evaluate all 16 matrices (~50% budget)
 ```bash
-python3 run_evaluation.py --data-dir ../data --n-random 30 --compare-models --out-csv results_50pct.csv
-```
+# Evaluate all 16 matrices at ~50% budget (+ baseline model comparison)
+python3 examples/run_evaluation.py --data-dir ../data --n-random 30 --compare-models --out-csv results_50pct.csv
 
-### 2. Run the two-stage independent validation protocol
-```bash
-python3 validate_two_stage.py --data-dir ../data --val-k 3 --eps-rms 0.25 --eps-max 1.0
-```
+# Run the two-stage independent validation protocol on all 16 matrices
+python3 examples/validate_two_stage.py --data-dir ../data --val-k 3 --eps-rms 0.25 --eps-max 1.0
 
-The example uses three validation points. Use `--val-k 5` for the validation ratios in Figure 8.
-
-### 3. Generate a pre-committed measurement plan for one matrix
-```bash
-python3 generate_validation_plan.py --data-dir ../data     --matrix-id chipC_PE_DR_retry_trigger_prob_default_read     --val-k 3 --out-csv plan_chipC_retry.csv
+# Export a pre-committed measurement plan for one matrix
+python3 examples/generate_validation_plan.py --data-dir ../data \
+    --matrix-id chipC_PE_DR_retry_trigger_prob_default_read \
+    --val-k 3 --out-csv plan_chipC_retry.csv
 ```

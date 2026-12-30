@@ -18,7 +18,7 @@ METRICS = ('mean_us', 'p99_us', 'p999_us', 'iops', 'mib_s')
 def check_table():
     """Rebuild the ten-point controller table from the supplied Chip C measurements."""
     sys.path.insert(0, str(ROOT / 'tools'))
-    import nand_recon as recon
+    import nandtools as recon
 
     m = recon.load_all_matrices(ROOT / 'data')['chipC_PE_DR_retry_trigger_prob_default_read']
     selected = recon.coverage_aware_sequence(m.rows, m.cols)[:10]

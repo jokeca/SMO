@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Two-stage independent validation protocol (Section 4 of the paper).
-
-Stage 1: Fit the log-domain additive model on the minimal connected backbone (I + J - 1).
-Stage 2: Audit predictions on a disjoint validation subset V of size k selected by
-         continuing the coverage-aware degree-based sequence.
-"""
+"""Two-stage independent validation protocol (Section 4) across the 16 NAND matrices."""
 
 import argparse
+import os
+import sys
+
 import pandas as pd
 
-from nand_recon import (
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from nandtools import (
     coverage_aware_sequence,
     fit_log_additive,
     load_all_matrices,

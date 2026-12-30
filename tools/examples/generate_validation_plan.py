@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Generate concrete Stage-1 and Stage-2 measurement coordinates from the template."""
+"""Generate concrete Stage-1 and Stage-2 measurement coordinates for a given matrix_id."""
 
 import argparse
 import os
+import sys
+
 import pandas as pd
 
-from nand_recon import coverage_aware_sequence, load_all_matrices
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from nandtools import coverage_aware_sequence, load_all_matrices
 
 
 def main() -> None:

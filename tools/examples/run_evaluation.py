@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Evaluate coverage-aware structured vs. randomized measurement placement
-and optional reconstruction model baselines across the 16 NAND matrices.
+and optional reconstruction model baselines across the 16 NAND matrices in ../data/.
 """
 
 import argparse
 import os
+import sys
 from typing import List
 
 import numpy as np
 import pandas as pd
 
-from nand_recon import (
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from nandtools import (
     coverage_aware_sequence,
     default_budget_50pct,
     fit_log_additive,
@@ -56,8 +59,7 @@ def main() -> None:
         pred_add = fit_log_additive(rec.values, train_cov)
         cov_rms, cov_max = omission_errors(rec.values, pred_add, hold_cov)
 
-        rand_rms_list = []
-        rand_max_list = []
+        rand_rms_list, rand_max_list = [], []
         for _ in range(args.n_random):
             seq_r = random_connected_sequence(r, c, rng)
             tr_r = seq_r[:budget]

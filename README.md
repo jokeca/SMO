@@ -33,11 +33,11 @@ python code/run_pairs.py --demo
 The tools compare measurement placements at approximately half the original number of conditions. The log-domain additive model estimates row and column effects from a connected set of measurements. Each error is evaluated on the entries left out of fitting.
 
 ```bash
-python tools/run_evaluation.py --data-dir data --seed 42 --n-random 30 \
+python tools/examples/run_evaluation.py --data-dir data --seed 42 --n-random 30 \
     --compare-models --out-csv output/results_50pct.csv
-python tools/validate_two_stage.py --data-dir data --val-k 5 \
+python tools/examples/validate_two_stage.py --data-dir data --val-k 5 \
     --eps-rms 0.25 --eps-max 1.0
-python tools/generate_validation_plan.py --data-dir data \
+python tools/examples/generate_validation_plan.py --data-dir data \
     --matrix-id chipC_PE_DR_retry_trigger_prob_default_read \
     --val-k 5 --out-csv output/plan_chipC_retry.csv
 ```

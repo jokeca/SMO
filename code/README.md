@@ -61,7 +61,7 @@ The [device XML](config/device.xml) specifies an NVMe TLC SSD with 4 channels, 2
 
 The [workload XML](config/workload.xml) uses one flow, disables the data cache, and replays the selected window once. The runner sets the request count and binds `input.trace` inside each temporary working directory. The simulator fills valid pages directly to 70% initial logical occupancy. The setup does not simulate a prior write history.
 
-The [retry table](config/chip_c_retry_system.csv) contains 20 measured probabilities from Chip C. In the `reduced` column, `fit=1` retains the original measurement and `fit=0` uses the prediction. The `model_prediction` column records the fit at every condition for inspection. Run `python3 code/verify.py` to check this table against the CSV data and the [reconstruction code](../tools/nand_recon.py).
+The [retry table](config/chip_c_retry_system.csv) contains 20 measured probabilities from Chip C. In the `reduced` column, `fit=1` retains the original measurement and `fit=0` uses the prediction. The `model_prediction` column records the fit at every condition for inspection. Run `python3 code/verify.py` to check this table against the CSV data and the [reconstruction code](../tools/nandtools/).
 
 For each eligible NAND page read, both branches sample the same uniform value `u` using the seed, request ordinal, logical page address and flow. A retry occurs when `u < p`, where `p` always comes from the measured table. The controller prepares when `q >= threshold`. Full uses `q = p` and Reduced uses the `reduced` column. The delay is added to NAND service time.
 
