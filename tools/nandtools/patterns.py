@@ -94,3 +94,24 @@ def random_connected_sequence(rows: int, cols: int, rng: np.random.Generator) ->
         else:
             rest.append((i, j))
     return tree + rest
+
+
+def random_paths(rows: int, cols: int, count: int = 30,
+                 rng: Optional[np.random.Generator] = None) -> List[List[Edge]]:
+    """Create nested paper paths, or use an explicit shared stream for sensitivity checks."""
+    if count < 1:
+        raise ValueError("At least one randomized sequence is required.")
+    if rng is not None:
+        return [random_connected_sequence(rows, cols, rng) for _ in range(count)]
+
+    # Restart at seed zero for each matrix. The tree and the second permutation
+    # within one draw must use successive draws from the same generator.
+    split = rows + cols - 1
+    paths = []
+    for seed in range(count):
+        generator = np.random.Generator(np.random.PCG64(seed))
+        path = random_connected_sequence(rows, cols, generator)
+        # Keep the first permutation's rejection order before shuffling again.
+        tail = path[split:]
+        paths.append(path[:split] + [tail[i] for i in generator.permutation(len(tail))])
+    return paths

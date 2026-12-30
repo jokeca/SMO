@@ -21,7 +21,7 @@ from nandtools import (
     fit_row_col_mean,
     load_all_matrices,
     omission_errors,
-    random_connected_sequence,
+    random_paths,
 )
 
 
@@ -30,7 +30,7 @@ def main() -> None:
     parser.add_argument("--data-dir", default="../data", help="Path to data directory.")
     parser.add_argument("--matrix-id", default=None, help="Evaluate a single matrix_id (default: all 16).")
     parser.add_argument("--n-random", type=int, default=30, help="Number of randomized sequences.")
-    parser.add_argument("--seed", type=int, default=42, help="Random seed.")
+    parser.add_argument("--seed", type=int, help="Use the earlier shared random stream instead of the paper paths. Sets the model validation seed as well.")
     parser.add_argument("--compare-models", action="store_true", help="Also compare mean imputation & matrix completion.")
     parser.add_argument("--out-csv", default=None, help="Optional path to save summary CSV.")
     args = parser.parse_args()
@@ -43,7 +43,8 @@ def main() -> None:
     else:
         target_ids = list(matrices.keys())
 
-    rng = np.random.default_rng(args.seed)
+    rng = None if args.seed is None else np.random.default_rng(args.seed)
+    validation_seed = 42 if args.seed is None else args.seed
     rows_out: List[dict] = []
 
     for mid in target_ids:
@@ -60,8 +61,7 @@ def main() -> None:
         cov_rms, cov_max = omission_errors(rec.values, pred_add, hold_cov)
 
         rand_rms_list, rand_max_list = [], []
-        for _ in range(args.n_random):
-            seq_r = random_connected_sequence(r, c, rng)
+        for seq_r in random_paths(r, c, args.n_random, rng):
             tr_r = seq_r[:budget]
             ho_r = [e for e in all_edges if e not in set(tr_r)]
             pr_r = fit_log_additive(rec.values, tr_r)
@@ -84,7 +84,7 @@ def main() -> None:
         if args.compare_models:
             pred_mean = fit_row_col_mean(rec.values, train_cov)
             m_rms, _ = omission_errors(rec.values, pred_mean, hold_cov)
-            pred_mc = fit_nuclear_norm_mc(rec.values, train_cov, seed=args.seed)
+            pred_mc = fit_nuclear_norm_mc(rec.values, train_cov, seed=validation_seed)
             mc_rms, _ = omission_errors(rec.values, pred_mc, hold_cov)
             entry["mean_imp_rms"] = round(m_rms, 4)
             entry["nuc_norm_mc_rms"] = round(mc_rms, 4)

@@ -11,7 +11,7 @@ import pandas as pd
 from .data_loader import default_budget_50pct, load_matrix_csv
 from .metrics import omission_errors
 from .models import fit_log_additive
-from .patterns import coverage_aware_sequence, random_connected_sequence
+from .patterns import coverage_aware_sequence, random_paths
 
 
 def cmd_inspect(args: argparse.Namespace) -> None:
@@ -34,8 +34,8 @@ def cmd_sweep(args: argparse.Namespace) -> None:
     b_min = r + c - 1
     seq_cov = coverage_aware_sequence(r, c)
     all_edges = [(i, j) for i in range(r) for j in range(c)]
-    rng = np.random.default_rng(args.seed)
-    rand_seqs = [random_connected_sequence(r, c, rng) for _ in range(args.random_runs)]
+    rng = None if args.seed is None else np.random.default_rng(args.seed)
+    rand_seqs = random_paths(r, c, args.random_runs, rng)
 
     rows_out = []
     for b in range(b_min, n):
@@ -120,7 +120,7 @@ def main() -> None:
     p_swp.add_argument("--matrix", required=True, help="Path to headerless 2D numeric CSV.")
     p_swp.add_argument("--out", required=True, help="Output directory.")
     p_swp.add_argument("--random-runs", type=int, default=30, help="Number of random sequences.")
-    p_swp.add_argument("--seed", type=int, default=42, help="Random seed.")
+    p_swp.add_argument("--seed", type=int, help="Use the earlier shared stream instead of the paper paths.")
     p_swp.set_defaults(func=cmd_sweep)
 
     p_val = sub.add_parser("validate", help="Run two-stage independent validation on a 2D matrix CSV.")
