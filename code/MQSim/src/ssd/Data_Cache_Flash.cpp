@@ -28,7 +28,7 @@ namespace SSD_Components
 			return false;
 		}
 
-		/*ÓÄÁéÃüÖĞ£¬¸Ãlpa´ÎÊı+1*/
+		/*å¹½çµå‘½ä¸­ï¼Œè¯¥lpaæ¬¡æ•°+1*/
 		
 		return true;
 	}
@@ -56,9 +56,9 @@ namespace SSD_Components
 	{
 		LPA_type key = LPN_TO_UNIQUE_KEY(stream_id, lpn);
 		auto it = ghost_slots.find(key);
-		/*Èç¹ûÃ»ÕÒµ½slot¼´±éÀúµ½ÁËÄ©Î²£¬ÔòÖ±½Ó±¨´í*/
+		/*å¦‚æœæ²¡æ‰¾åˆ°slotå³éå†åˆ°äº†æœ«å°¾ï¼Œåˆ™ç›´æ¥æŠ¥é”™*/
 		assert(it != ghost_slots.end());
-		/*ÕÒµ½ÁËslot*/
+		/*æ‰¾åˆ°äº†slot*/
 		if (ghost_lru_list.begin()->first != key) {
 			ghost_lru_list.splice(ghost_lru_list.begin(), ghost_lru_list, it->second->lru_list_ptr);
 		}
@@ -137,10 +137,10 @@ namespace SSD_Components
 			Data_Cache_Slot_Type& current_slot = *(it->second);
 			NVM::FlashMemory::Physical_Page_Address current_slot_plane_address = get_plane_address(current_slot.LPA);
 			if (static_cast<TSU_Priority_OutOfOrder*>(cache_block_manager->gc_and_wl_unit->tsu)->Is_safe_for_evict(current_slot_plane_address)) {
-				slots.erase(it->first); // ´Ó slots ÖĞÉ¾³ıµ±Ç°ÔªËØ¶ÔÓ¦µÄ²ÛÎ»
+				slots.erase(it->first); // ä» slots ä¸­åˆ é™¤å½“å‰å…ƒç´ å¯¹åº”çš„æ§½ä½
 				Data_Cache_Slot_Type evicted_item = current_slot;
-				delete it->second; // ÊÍ·Åµ±Ç°ÔªËØµÄÖ¸ÕëÄÚ´æ
-				lru_list.erase((++it).base()); // ´Ó lru_list ÖĞÉ¾³ıµ±Ç°ÔªËØ
+				delete it->second; // é‡Šæ”¾å½“å‰å…ƒç´ çš„æŒ‡é’ˆå†…å­˜
+				lru_list.erase((++it).base()); // ä» lru_list ä¸­åˆ é™¤å½“å‰å…ƒç´ 
 				return evicted_item;
 			}
 		}
@@ -162,7 +162,7 @@ namespace SSD_Components
 
 		std::vector<std::pair<LPA_type, Data_Cache_Slot_Type*>> last_quarter_items;
 
-		/*´°¿Ú´óĞ¡*/
+		/*çª—å£å¤§å°*/
 		int quarter_size = lru_list.size() / 8;
 		int count = 0;
 
@@ -178,10 +178,10 @@ namespace SSD_Components
 				if (current_slot.Status == Cache_Slot_Status::CLEAN) {
 					Stats::evict_slot_back++;
 
-					slots.erase(it->first); // ´Ó slots ÖĞÉ¾³ıµ±Ç°ÔªËØ¶ÔÓ¦µÄ²ÛÎ»
+					slots.erase(it->first); // ä» slots ä¸­åˆ é™¤å½“å‰å…ƒç´ å¯¹åº”çš„æ§½ä½
 					Data_Cache_Slot_Type evicted_item = current_slot;
-					delete it->second; // ÊÍ·Åµ±Ç°ÔªËØµÄÖ¸ÕëÄÚ´æ
-					lru_list.erase((++it).base()); // ´Ó lru_list ÖĞÉ¾³ıµ±Ç°ÔªËØ
+					delete it->second; // é‡Šæ”¾å½“å‰å…ƒç´ çš„æŒ‡é’ˆå†…å­˜
+					lru_list.erase((++it).base()); // ä» lru_list ä¸­åˆ é™¤å½“å‰å…ƒç´ 
 					return evicted_item;
 				}
 				else
@@ -194,11 +194,11 @@ namespace SSD_Components
 			}
 		}
 
-		/*Ã»ÓĞ¸É¾»Êı¾İ£¬ÕÒIO×îĞ¡µÄÊı¾İ*/
+		/*æ²¡æœ‰å¹²å‡€æ•°æ®ï¼Œæ‰¾IOæœ€å°çš„æ•°æ®*/
 
 		Stats::evict_slot_io++;
 
-		//´ÓvectorÖĞÕÒIO¶ÓÁĞ×î¶ÌµÄÊı¾İ
+		//ä»vectorä¸­æ‰¾IOé˜Ÿåˆ—æœ€çŸ­çš„æ•°æ®
 
 		Data_Cache_Slot_Type* evicted_item = nullptr;
 
@@ -224,15 +224,15 @@ namespace SSD_Components
 		int flag_ = 0;
 		for (auto it = lru_list.begin(); it != lru_list.end(); ++it) {
 			if (it->second == evicted_item) {
-				// ÕÒµ½²¢É¾³ıevicted_item
+				// æ‰¾åˆ°å¹¶åˆ é™¤evicted_item
 				lru_list.erase(it);
 				flag_ = 1;
-				break; // ÕÒµ½ºó¿ÉÒÔÖÕÖ¹Ñ­»·
+				break; // æ‰¾åˆ°åå¯ä»¥ç»ˆæ­¢å¾ªç¯
 			}
 		}
 
 		if (flag_ == 0) {
-			PRINT_ERROR("lru_listÖĞÃ»ÓĞ¸ÃÔªËØ£¬´íÎó")
+			PRINT_ERROR("lru_listä¸­æ²¡æœ‰è¯¥å…ƒç´ ï¼Œé”™è¯¯")
 		}
 
 		Data_Cache_Slot_Type evicted_slot = *evicted_item;
@@ -251,18 +251,18 @@ namespace SSD_Components
 		//std::list<std::pair<LPA_type, Data_Cache_Slot_Type*>> half_of_last_quarter_items;
 
 
-		//»ñÈ¡Æ½¾ùÖµ
+		//è·å–å¹³å‡å€¼
 		unsigned int Plane_average_GC_and_WL_count = cache_block_manager->get_average_plane_GC_and_WL_count();
-		//±éÀúËùÓĞ
+		//éå†æ‰€æœ‰
 
-		//ĞÂÔö:
+		//æ–°å¢:
 		int quarter_size = lru_list.size() / 8;
 		int count = 0;
 
 		int IO_flag = 0;
 
 		for (auto it = lru_list.rbegin(); it != lru_list.rend(); ++it) {
-			/**********************ĞÂÔö***************/
+			/**********************æ–°å¢***************/
 			count++;
 			Data_Cache_Slot_Type& current_slot = *(it->second);
 			LPA_type current_slot_lpn = current_slot.LPA;
@@ -281,10 +281,10 @@ namespace SSD_Components
 				if ((current_slot_GC_count + current_slot_WL_count) <= Plane_average_GC_and_WL_count) {
 					Stats::evict_slot_back++;
 					
-					slots.erase(it->first); // ´Ó slots ÖĞÉ¾³ıµ±Ç°ÔªËØ¶ÔÓ¦µÄ²ÛÎ»
+					slots.erase(it->first); // ä» slots ä¸­åˆ é™¤å½“å‰å…ƒç´ å¯¹åº”çš„æ§½ä½
 					Data_Cache_Slot_Type evicted_item = current_slot;
-					delete it->second; // ÊÍ·Åµ±Ç°ÔªËØµÄÖ¸ÕëÄÚ´æ
-					lru_list.erase((++it).base()); // ´Ó lru_list ÖĞÉ¾³ıµ±Ç°ÔªËØ
+					delete it->second; // é‡Šæ”¾å½“å‰å…ƒç´ çš„æŒ‡é’ˆå†…å­˜
+					lru_list.erase((++it).base()); // ä» lru_list ä¸­åˆ é™¤å½“å‰å…ƒç´ 
 
 					//if (evicted_item.LPA == 390780) {
 					//	std::cout << "cece" << std::endl;
@@ -297,10 +297,10 @@ namespace SSD_Components
 				}
 			}
 			else {
-				/*GCÃ»ÕÒµ½£¬ÕÒIO×îÉÙµÄ*/
+				/*GCæ²¡æ‰¾åˆ°ï¼Œæ‰¾IOæœ€å°‘çš„*/
 				IO_flag = 1;
 				Stats::evict_slot_io++;
-				// °´ GC ´ÎÊıÉıĞòÅÅĞò
+				// æŒ‰ GC æ¬¡æ•°å‡åºæ’åº
 				// std::sort(last_quarter_items.begin(), last_quarter_items.end(),
 				// 	[this](const auto& item1, const auto& item2) {
 				// 		Data_Cache_Slot_Type& item1_slot = *(item1.second);
@@ -313,7 +313,7 @@ namespace SSD_Components
 				// 		return (record1->Total_GC_count + record1->Total_WL_count) < (record2->Total_GC_count + record2->Total_WL_count);
 				// 	});
 
-				// ´ÓÅÅĞòºóµÄÊı¾İÖĞÑ¡È¡1/2²¢ÇÒ IO_Traffic ×îĞ¡µÄÊı¾İ
+				// ä»æ’åºåçš„æ•°æ®ä¸­é€‰å–1/2å¹¶ä¸” IO_Traffic æœ€å°çš„æ•°æ®
 				size_t items_to_select = last_quarter_items.size() / 2;
 				Data_Cache_Slot_Type* evicted_item = nullptr;
 
@@ -331,15 +331,15 @@ namespace SSD_Components
 				int flag_ = 0;
 				for (auto it = lru_list.begin(); it != lru_list.end(); ++it) {
 					if (it->second == evicted_item) {
-						// ÕÒµ½²¢É¾³ıevicted_item
+						// æ‰¾åˆ°å¹¶åˆ é™¤evicted_item
 						lru_list.erase(it);
 						flag_ = 1;
-						break; // ÕÒµ½ºó¿ÉÒÔÖÕÖ¹Ñ­»·
+						break; // æ‰¾åˆ°åå¯ä»¥ç»ˆæ­¢å¾ªç¯
 					}
 				}
 
 				if (flag_ == 0) {
-					PRINT_ERROR("lru_listÖĞÃ»ÓĞ¸ÃÔªËØ£¬´íÎó")
+					PRINT_ERROR("lru_listä¸­æ²¡æœ‰è¯¥å…ƒç´ ï¼Œé”™è¯¯")
 				}
 
 				Data_Cache_Slot_Type evicted_slot = *evicted_item;
@@ -353,11 +353,11 @@ namespace SSD_Components
 			}
 		}
 
-		//ĞÂ²ßÂÔ
+		//æ–°ç­–ç•¥
 
 		
 
-		//Ô­²ßÂÔ£ºµ±Ã»ÓĞĞ¡ÓÚGC¾ùÖµµÄÊı¾İ£¬ÔòÖ±½ÓÕÒÒ»¸öIO×îĞ¡µÄÊı¾İ
+		//åŸç­–ç•¥ï¼šå½“æ²¡æœ‰å°äºGCå‡å€¼çš„æ•°æ®ï¼Œåˆ™ç›´æ¥æ‰¾ä¸€ä¸ªIOæœ€å°çš„æ•°æ®
 		//if (IO_flag == 1) {
 		//	Stats::evict_slot_io++;
 
@@ -371,7 +371,7 @@ namespace SSD_Components
 		//	auto iter = lru_list.begin();
 		//	std::advance(iter, start_index);
 		//	while (iter != lru_list.end()) {
-		//		// ¼ÆËãµ±Ç°Êı¾İÏîµÄIOÖµ
+		//		// è®¡ç®—å½“å‰æ•°æ®é¡¹çš„IOå€¼
 		//		Data_Cache_Slot_Type& current_slot = *(iter->second);
 		//		LPA_type current_slot_lpn = current_slot.LPA;
 		//		NVM::FlashMemory::Physical_Page_Address current_slot_plane_address = get_plane_address(current_slot_lpn);
@@ -392,7 +392,7 @@ namespace SSD_Components
 		//	}
 
 		//}
-		PRINT_ERROR("´íÎó£¡")
+		PRINT_ERROR("é”™è¯¯ï¼")
 	}
 
 	/*NEW*/Data_Cache_Slot_Type Data_Cache_Flash::Evict_one_slot_lru_NEW_A()
@@ -403,18 +403,18 @@ namespace SSD_Components
 		std::vector<std::pair<LPA_type, Data_Cache_Slot_Type*>> last_quarter_items;
 
 
-		//»ñÈ¡Æ½¾ùÖµ
+		//è·å–å¹³å‡å€¼
 		unsigned int Plane_average_GC_and_WL_count = cache_block_manager->get_average_plane_GC_and_WL_count();
-		//±éÀúËùÓĞ
+		//éå†æ‰€æœ‰
 
-		//ĞÂÔö:
+		//æ–°å¢:
 		int quarter_size = lru_list.size() / 8;
 		int count = 0;
 
 		int IO_flag = 0;
 
 		for (auto it = lru_list.rbegin(); it != lru_list.rend(); ++it) {
-			/**********************ĞÂÔö***************/
+			/**********************æ–°å¢***************/
 			count++;
 			Data_Cache_Slot_Type& current_slot = *(it->second);
 			LPA_type current_slot_lpn = current_slot.LPA;
@@ -433,10 +433,10 @@ namespace SSD_Components
 				if ((current_slot_GC_count + current_slot_WL_count) <= Plane_average_GC_and_WL_count) {
 					Stats::evict_slot_back++;
 
-					slots.erase(it->first); // ´Ó slots ÖĞÉ¾³ıµ±Ç°ÔªËØ¶ÔÓ¦µÄ²ÛÎ»
+					slots.erase(it->first); // ä» slots ä¸­åˆ é™¤å½“å‰å…ƒç´ å¯¹åº”çš„æ§½ä½
 					Data_Cache_Slot_Type evicted_item = current_slot;
-					delete it->second; // ÊÍ·Åµ±Ç°ÔªËØµÄÖ¸ÕëÄÚ´æ
-					lru_list.erase((++it).base()); // ´Ó lru_list ÖĞÉ¾³ıµ±Ç°ÔªËØ
+					delete it->second; // é‡Šæ”¾å½“å‰å…ƒç´ çš„æŒ‡é’ˆå†…å­˜
+					lru_list.erase((++it).base()); // ä» lru_list ä¸­åˆ é™¤å½“å‰å…ƒç´ 
 					return evicted_item;
 				}
 				else
@@ -445,10 +445,10 @@ namespace SSD_Components
 				}
 			}
 			else {
-				/*GCÃ»ÕÒµ½£¬ÕÒIO×îÉÙµÄ*/
+				/*GCæ²¡æ‰¾åˆ°ï¼Œæ‰¾IOæœ€å°‘çš„*/
 				IO_flag = 1;
 				Stats::evict_slot_io++;
-				// °´ GC ´ÎÊıÉıĞòÅÅĞò
+				// æŒ‰ GC æ¬¡æ•°å‡åºæ’åº
 				//std::sort(last_quarter_items.begin(), last_quarter_items.end(),
 				//	[this](const auto& item1, const auto& item2) {
 				//		Data_Cache_Slot_Type& item1_slot = *(item1.second);
@@ -461,8 +461,8 @@ namespace SSD_Components
 				//		return (record1->Total_GC_count + record1->Total_WL_count) < (record2->Total_GC_count + record2->Total_WL_count);
 				//	});
 
-				// ´ÓÅÅĞòºóµÄÊı¾İÖĞÑ¡È¡1/2²¢ÇÒ IO_Traffic ×îĞ¡µÄÊı¾İ
-				size_t items_to_select = last_quarter_items.size();		//²»ÅÅĞò£¬Ö±½ÓÕÒ×îĞ¡
+				// ä»æ’åºåçš„æ•°æ®ä¸­é€‰å–1/2å¹¶ä¸” IO_Traffic æœ€å°çš„æ•°æ®
+				size_t items_to_select = last_quarter_items.size();		//ä¸æ’åºï¼Œç›´æ¥æ‰¾æœ€å°
 				Data_Cache_Slot_Type* evicted_item = nullptr;
 
 				NVM::FlashMemory::Physical_Page_Address tmp_plane_address;
@@ -486,15 +486,15 @@ namespace SSD_Components
 				int flag_ = 0;
 				for (auto it = lru_list.begin(); it != lru_list.end(); ++it) {
 					if (it->second == evicted_item) {
-						// ÕÒµ½²¢É¾³ıevicted_item
+						// æ‰¾åˆ°å¹¶åˆ é™¤evicted_item
 						lru_list.erase(it);
 						flag_ = 1;
-						break; // ÕÒµ½ºó¿ÉÒÔÖÕÖ¹Ñ­»·
+						break; // æ‰¾åˆ°åå¯ä»¥ç»ˆæ­¢å¾ªç¯
 					}
 				}
 
 				if (flag_ == 0) {
-					PRINT_ERROR("lru_listÖĞÃ»ÓĞ¸ÃÔªËØ£¬´íÎó")
+					PRINT_ERROR("lru_listä¸­æ²¡æœ‰è¯¥å…ƒç´ ï¼Œé”™è¯¯")
 				}
 
 				Data_Cache_Slot_Type evicted_slot = *evicted_item;
@@ -502,23 +502,23 @@ namespace SSD_Components
 				return evicted_slot;
 			}
 		}
-		PRINT_ERROR("´íÎó£¡")
+		PRINT_ERROR("é”™è¯¯ï¼")
 	}
 
 	/**/Data_Cache_Slot_Type Data_Cache_Flash::Evict_one_ghost_slot_lru()
 	{
-		/*È·±£»º´æÖĞÓĞÊı¾İslot*/
+		/*ç¡®ä¿ç¼“å­˜ä¸­æœ‰æ•°æ®slot*/
 		assert(ghost_slots.size() > 0);
 
-		/*erase lruÁĞ±í×îºóÒ»¸ö²ÛÎ»µÄKEY*/
+		/*erase lruåˆ—è¡¨æœ€åä¸€ä¸ªæ§½ä½çš„KEY*/
 		ghost_slots.erase(ghost_lru_list.back().first);
-		/*ĞÂ½¨±äÁ¿À´½ÓÊÕ±»ÌÔÌ­²ÛÎ»µÄÄÚÈİ*/
+		/*æ–°å»ºå˜é‡æ¥æ¥æ”¶è¢«æ·˜æ±°æ§½ä½çš„å†…å®¹*/
 		Data_Cache_Slot_Type evicted_item = *ghost_lru_list.back().second;
-		/*ÊÍ·Å¸Ã²ÛµÄÖ¸Õë²¢É¾³ı¸Ã²ÛÎ»*/
+		/*é‡Šæ”¾è¯¥æ§½çš„æŒ‡é’ˆå¹¶åˆ é™¤è¯¥æ§½ä½*/
 		delete ghost_lru_list.back().second;
 		ghost_lru_list.pop_back();
 
-		//std::cout << "É¾³ıºó»¹Ê£ÏÂ" << ghost_slots.size() << std::endl;
+		//std::cout << "åˆ é™¤åè¿˜å‰©ä¸‹" << ghost_slots.size() << std::endl;
 
 		return evicted_item;
 	}

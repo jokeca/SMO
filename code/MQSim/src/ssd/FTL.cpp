@@ -50,7 +50,7 @@ namespace SSD_Components
 	void FTL::Perform_precondition(std::vector<Utils::Workload_Statistics*> workload_stats)
 	{
 		Address_Mapping_Unit->Store_mapping_table_on_flash_at_start();
-		const char* valid_prefill = std::getenv("SMO_VALID_PREFILL");
+		const char* valid_prefill = std::getenv("NAND_VALID_PREFILL");
 		for (auto &stat : workload_stats)
 		{
 			LPA_type no_of_logical_pages_in_steadystate = (LPA_type)(stat->Initial_occupancy_ratio * Address_Mapping_Unit->Get_logical_pages_count(stat->Stream_id));

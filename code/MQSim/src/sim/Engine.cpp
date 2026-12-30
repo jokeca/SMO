@@ -100,7 +100,7 @@ namespace MQSimEngine
 			}
 			_EventList->Remove(minNode);
 			if (_EventList->Count == 0 && fireTime_tmp != 0) {
-				//×¢²áÏÂÒ»¸öÊÂ¼þÇÒfire_timeÎª0
+				//æ³¨å†Œä¸‹ä¸€ä¸ªäº‹ä»¶ä¸”fire_timeä¸º0
 				_sim_time = 0;
 				Simulator->Register_sim_event(fireTime_tmp, targetObject_tmp);
 				fireTime_tmp = 0;

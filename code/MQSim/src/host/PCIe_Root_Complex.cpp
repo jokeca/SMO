@@ -34,7 +34,7 @@ namespace Host_Components
 		pcie_message->Type = PCIe_Message_Type::WRITE_REQ;
 		pcie_message->Destination = Host_Components::PCIe_Destination_Type::DEVICE;
 		pcie_message->Address = address;
-		pcie_message->Payload = (void*)(intptr_t)write_value;			//记录下address和write_value
+		pcie_message->Payload = (void*)(intptr_t)write_value;			//璁板綍涓媋ddress鍜寃rite_value
 		pcie_message->Payload_size = sizeof(write_value);
 
 		pcie_link->Deliver(pcie_message);
@@ -58,7 +58,7 @@ namespace Host_Components
 				{
 					uint16_t flow_id = QUEUE_ID_TO_FLOW_ID(uint16_t(address >> NVME_COMP_Q_MEMORY_REGION));
 					new_pcie_message->Payload = (*IO_flows)[flow_id]->NVMe_read_sqe(address);
-					new_pcie_message->Payload_size = sizeof(Submission_Queue_Entry);				//记录address和payload
+					new_pcie_message->Payload_size = sizeof(Submission_Queue_Entry);				//璁板綍address鍜宲ayload
 					break;
 				}
 				case HostInterface_Types::SATA:

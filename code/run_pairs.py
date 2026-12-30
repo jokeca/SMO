@@ -241,21 +241,21 @@ def run_single(trace, output, scratch, hashes, profile, policy, seed, mode, time
             workload = ET.parse(WORKLOAD)
             workload.find('.//Total_requests_to_server').text = str(len(trace.data))
             workload.write(work / 'workload.xml', encoding='utf-8', xml_declaration=True)
-            env = {k: v for k, v in os.environ.items() if not k.startswith('SMO_')}
+            env = {k: v for k, v in os.environ.items() if not k.startswith('NAND_')}
             env.update(
-                SMO_VALID_PREFILL='1',
-                SMO_RETRY_TABLE=str(TABLE),
-                SMO_RETRY_MODE=mode,
-                SMO_RETRY_SEED=str(seed),
-                SMO_RETRY_THRESHOLD=str(THRESHOLDS[policy]),
-                SMO_RETRY_SERIAL_NS='90000',
-                SMO_RETRY_PREP_NS='5000',
-                SMO_RETRY_SAVING_NS='41000',
-                SMO_RETRY_SUMMARY='retry.csv',
-                SMO_HOST_IO='host.csv',
+                NAND_VALID_PREFILL='1',
+                NAND_RETRY_TABLE=str(TABLE),
+                NAND_RETRY_MODE=mode,
+                NAND_RETRY_SEED=str(seed),
+                NAND_RETRY_THRESHOLD=str(THRESHOLDS[policy]),
+                NAND_RETRY_SERIAL_NS='90000',
+                NAND_RETRY_PREP_NS='5000',
+                NAND_RETRY_SAVING_NS='41000',
+                NAND_RETRY_SUMMARY='retry.csv',
+                NAND_HOST_IO='host.csv',
             )
             if profile == 'resident':
-                env.update(SMO_RETRY_PROFILE='resident', SMO_FIRST_WRITES=str(trace.writes_path))
+                env.update(NAND_RETRY_PROFILE='resident', NAND_FIRST_WRITES=str(trace.writes_path))
             start = time.monotonic()
             with (work / 'mqsim.log').open('w') as log:
                 result = subprocess.run(

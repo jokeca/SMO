@@ -272,7 +272,7 @@ namespace SSD_Components
 	{
 		PlaneBookKeepingType *plane_record = &plane_manager[block_address.ChannelID][block_address.ChipID][block_address.DieID][block_address.PlaneID];
 		if (wl && plane_record->Blocks[block_address.BlockID].Has_ongoing_gc_wl) {
-			PRINT_ERROR("WLÑ¡ÖÐµÄ¿éÕýÔÚ×öGC£¡")
+			PRINT_ERROR("WLé€‰ä¸­çš„å—æ­£åœ¨åšGCï¼")
 		}
 		plane_record->Blocks[block_address.BlockID].Has_ongoing_gc_wl = true;
 

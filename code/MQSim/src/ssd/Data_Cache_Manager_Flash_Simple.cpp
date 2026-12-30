@@ -288,14 +288,14 @@ namespace SSD_Components
 				data_cache->Update_data(tr->Stream_id, tr->LPA, content, timestamp, tr->write_sectors_bitmap | slot.State_bitmap_of_existing_sectors);
 			}
 			else { //the logical address is not in the cache
-				//1.±éÀú¶ÓÁĞ£¬´æÈëStat::IO_Traffic_ArrayÖĞ	2.Èç¹û´ËÊ±»º´æÂúÁË£¬ÄÇ¾Í²»Çå0.Èç¹ûÃ»Âú£¬ĞèÒª½«ArrayÉèÖÃÎª0
+				//1.éå†é˜Ÿåˆ—ï¼Œå­˜å…¥Stat::IO_Traffic_Arrayä¸­	2.å¦‚æœæ­¤æ—¶ç¼“å­˜æ»¡äº†ï¼Œé‚£å°±ä¸æ¸…0.å¦‚æœæ²¡æ»¡ï¼Œéœ€è¦å°†Arrayè®¾ç½®ä¸º0
 				//(static_cast<TSU_Priority_OutOfOrder*>(tsu))->Get_IO_Traffic_Plane();
 
-				//Àä+GCÉÙ+IO¶ÓÁĞÏĞ£¬½øNAND£¬ÆäÓàÇé¿ö½ø»º´æ
+				//å†·+GCå°‘+IOé˜Ÿåˆ—é—²ï¼Œè¿›NANDï¼Œå…¶ä½™æƒ…å†µè¿›ç¼“å­˜
 				if ((!ghost_cache->ghost_Exists(tr->Stream_id, tr->LPA))
 					&& data_cache->IsBelowAverageGCCount(tr)
 					&& (static_cast<TSU_Priority_OutOfOrder*>(tsu))->Is_IO_Traffic_on_Plane_Satis(data_cache->get_plane_address(tr->LPA)))
-					//Ô­À´&& (static_cast<TSU_Priority_OutOfOrder*>(tsu))->Get_IO_Traffic_on_Plane(data_cache->get_plane_address(tr->LPA)) < (static_cast<TSU_Priority_OutOfOrder*>(tsu))->Get_Average_IO_Traffic_on_Plane())
+					//åŸæ¥&& (static_cast<TSU_Priority_OutOfOrder*>(tsu))->Get_IO_Traffic_on_Plane(data_cache->get_plane_address(tr->LPA)) < (static_cast<TSU_Priority_OutOfOrder*>(tsu))->Get_Average_IO_Traffic_on_Plane())
 				{
 					//Stats::write_to_nand++;
 					Stats::IOless_and_GCless++;
@@ -303,12 +303,12 @@ namespace SSD_Components
 
 					write_to_nand_transactions.push_back(tr);
 
-					if (!ghost_cache->Check_free_ghost_slot_availability()) {		//ÓÄÁé»º´æÂúÁË
+					if (!ghost_cache->Check_free_ghost_slot_availability()) {		//å¹½çµç¼“å­˜æ»¡äº†
 						Data_Cache_Slot_Type evicted_ghost_slot = ghost_cache->Evict_one_ghost_slot_lru();
 					}
 					ghost_cache->Insert_write_data_ghost(tr->Stream_id, tr->LPA, tr->Content, tr->DataTimeStamp, tr->write_sectors_bitmap);
 
-					//½«IO_Traffic_ArrayÇå0
+					//å°†IO_Traffic_Arrayæ¸…0
 					//(static_cast<TSU_Priority_OutOfOrder*>(tsu))->Clear_IO_Traffic();
 
 					
@@ -327,7 +327,7 @@ namespace SSD_Components
 						Stats::cold_in_cache++;
 
 
-						if (!data_cache->Check_free_slot_availability()) {		//»º´æÂúÁË£¬±éÀúºó1/4,ÕÒ×îÓÅµÄÊı¾İ
+						if (!data_cache->Check_free_slot_availability()) {		//ç¼“å­˜æ»¡äº†ï¼Œéå†å1/4,æ‰¾æœ€ä¼˜çš„æ•°æ®
 							Data_Cache_Slot_Type evicted_slot = data_cache->Evict_one_slot_lru_NEW_A();//Evict_one_slot_lru || Evict_one_slot_lru_GC_and_WL_Unit_Plane
 
 							if (evicted_slot.Status == Cache_Slot_Status::DIRTY_NO_FLASH_WRITEBACK) {
@@ -342,7 +342,7 @@ namespace SSD_Components
 								ghost_cache->Update_data_ghost(tr->Stream_id, evicted_slot.LPA, evicted_slot.Content, evicted_slot.Timestamp, evicted_slot.State_bitmap_of_existing_sectors);
 							}
 							else {
-								if (!ghost_cache->Check_free_ghost_slot_availability()) {		//ÓÄÁé»º´æÂúÁË
+								if (!ghost_cache->Check_free_ghost_slot_availability()) {		//å¹½çµç¼“å­˜æ»¡äº†
 									Data_Cache_Slot_Type evicted_ghost_slot = ghost_cache->Evict_one_ghost_slot_lru();
 								}
 								ghost_cache->Insert_write_data_ghost(tr->Stream_id, evicted_slot.LPA, evicted_slot.Content, evicted_slot.Timestamp, evicted_slot.State_bitmap_of_existing_sectors);
@@ -350,9 +350,9 @@ namespace SSD_Components
 
 						}
 
-						//°Ñµ±Ç°Êı¾İ²åÈëÕæÊµ»º´æÖĞ
+						//æŠŠå½“å‰æ•°æ®æ’å…¥çœŸå®ç¼“å­˜ä¸­
 						
-						//½«IO_Traffic_ArrayÇå0
+						//å°†IO_Traffic_Arrayæ¸…0
 						//(static_cast<TSU_Priority_OutOfOrder*>(tsu))->Clear_IO_Traffic();
 
 						data_cache->Insert_write_data(tr->Stream_id, tr->LPA, tr->Content, tr->DataTimeStamp, tr->write_sectors_bitmap);
@@ -367,11 +367,11 @@ namespace SSD_Components
 							timestamp = tr->DataTimeStamp;
 							content = tr->Content;
 						}
-						/*¸üĞÂÓÄÁé»º´æÖĞµÄÊı¾İ*/
+						/*æ›´æ–°å¹½çµç¼“å­˜ä¸­çš„æ•°æ®*/
 						ghost_cache->Update_data_ghost(tr->Stream_id, tr->LPA, content, timestamp, tr->write_sectors_bitmap | slot.State_bitmap_of_existing_sectors);
 
 
-						if (!data_cache->Check_free_slot_availability()) {		//»º´æÂúÁË£¬±éÀúºó1/4,ÕÒ×îÓÅµÄÊı¾İ
+						if (!data_cache->Check_free_slot_availability()) {		//ç¼“å­˜æ»¡äº†ï¼Œéå†å1/4,æ‰¾æœ€ä¼˜çš„æ•°æ®
 							Data_Cache_Slot_Type evicted_slot = data_cache->Evict_one_slot_lru_NEW_A();//Evict_one_slot_lru || Evict_one_slot_lru_GC_and_WL_Unit_Plane
 
 							if (evicted_slot.Status == Cache_Slot_Status::DIRTY_NO_FLASH_WRITEBACK) {
@@ -386,7 +386,7 @@ namespace SSD_Components
 								ghost_cache->Update_data_ghost(tr->Stream_id, evicted_slot.LPA, evicted_slot.Content, evicted_slot.Timestamp, evicted_slot.State_bitmap_of_existing_sectors);
 							}
 							else {
-								if (!ghost_cache->Check_free_ghost_slot_availability()) {		//ÓÄÁé»º´æÂúÁË
+								if (!ghost_cache->Check_free_ghost_slot_availability()) {		//å¹½çµç¼“å­˜æ»¡äº†
 									Data_Cache_Slot_Type evicted_ghost_slot = ghost_cache->Evict_one_ghost_slot_lru();
 								}
 								ghost_cache->Insert_write_data_ghost(tr->Stream_id, evicted_slot.LPA, evicted_slot.Content, evicted_slot.Timestamp, evicted_slot.State_bitmap_of_existing_sectors);
@@ -394,8 +394,8 @@ namespace SSD_Components
 
 						}
 
-						//°Ñµ±Ç°Êı¾İ²åÈëÕæÊµ»º´æÖĞ
-						//½«IO_Traffic_ArrayÇå0
+						//æŠŠå½“å‰æ•°æ®æ’å…¥çœŸå®ç¼“å­˜ä¸­
+						//å°†IO_Traffic_Arrayæ¸…0
 						//(static_cast<TSU_Priority_OutOfOrder*>(tsu))->Clear_IO_Traffic();
 
 						data_cache->Insert_write_data(tr->Stream_id, tr->LPA, tr->Content, tr->DataTimeStamp, tr->write_sectors_bitmap);

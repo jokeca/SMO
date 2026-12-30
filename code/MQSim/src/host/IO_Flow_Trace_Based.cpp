@@ -59,7 +59,7 @@ Host_IO_Request *IO_Flow_Trace_Based::Generate_next_request()
 
 	request->Arrival_time = time_offset + Simulator->Time();
 	//if (request->Arrival_time == 1455618852660009984) {
-	//	std::cout << "×·×ÙÊÂÎñ-generate_next_request" << std::endl;
+	//	std::cout << "è¿½è¸ªäº‹åŠ¡-generate_next_request" << std::endl;
 	//}
 
 	STAT_generated_request_count++;
@@ -167,7 +167,7 @@ void IO_Flow_Trace_Based::Execute_simulator_event(MQSimEngine::Sim_Event *)
 		char *pEnd;
 		char* pEnd_tmp;
 		if (UINT64_MAX - time_offset < std::strtoll(current_trace_line[ASCIITraceTimeColumn].c_str(), &pEnd, 10)) {
-			//´ËÊ±Ê±¼äÒç³ö¡£µÈ´ıËùÓĞÊÂ¼şÖ´ĞĞÍê±ÏºóÔÙ´´½¨ĞÂµÄÇëÇó
+			//æ­¤æ—¶æ—¶é—´æº¢å‡ºã€‚ç­‰å¾…æ‰€æœ‰äº‹ä»¶æ‰§è¡Œå®Œæ¯•åå†åˆ›å»ºæ–°çš„è¯·æ±‚
 			std::cout << "time out......" << std::endl;
 
 			Simulator->Save_tmp_variables(std::strtoll(current_trace_line[ASCIITraceTimeColumn].c_str(), &pEnd_tmp, 10), this);
@@ -175,12 +175,12 @@ void IO_Flow_Trace_Based::Execute_simulator_event(MQSimEngine::Sim_Event *)
 		}
 
 		if (SSD_Components::Stats::Trace_End_Flag == 1 && SSD_Components::Stats::choose_type == 1) {
-			//Ö±½ÓÍ£Ö¹×¢²áĞÂÊÂ¼ş
+			//ç›´æ¥åœæ­¢æ³¨å†Œæ–°äº‹ä»¶
 			std::cout << "stop register with lifetime...." << std::endl;
 			return;
 		}
 		if (STAT_generated_request_count == SSD_Components::Stats::total_requests_to_server &&  SSD_Components::Stats::choose_type == 2) {
-			//Ö±½ÓÍ£Ö¹×¢²áĞÂÊÂ¼ş
+			//ç›´æ¥åœæ­¢æ³¨å†Œæ–°äº‹ä»¶
 			std::cout << "stop register with request...." << std::endl;
 			return;
 		}

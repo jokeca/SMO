@@ -43,7 +43,7 @@ namespace SSD_Components
 	void GC_and_WL_Unit_Page_Level::Check_gc_required(const unsigned int free_block_pool_size, const NVM::FlashMemory::Physical_Page_Address& plane_address)
 	{
 		if (free_block_pool_size < block_pool_gc_threshold) {
-			//std::cout << "ÏÖÔÚ¿ÕÏĞ¿éÊıÁ¿£º" << free_block_pool_size << std::endl;
+			//std::cout << "ç°åœ¨ç©ºé—²å—æ•°é‡ï¼š" << free_block_pool_size << std::endl;
 			flash_block_ID_type gc_candidate_block_id = 0;
 			PlaneBookKeepingType* pbke = block_manager->Get_plane_bookkeeping_entry(plane_address);
 
@@ -82,7 +82,7 @@ namespace SSD_Components
 
 
 				// 			if (satisfying_blocks.empty()) {
-				// 				PRINT_ERROR("Ã»ÓĞ¢ÙĞ´ÂúÁË¢ÚÃ»ÓĞongoingĞ´¢ÛÃ»ÓĞongoing²Á¢Ü²»ÊÇĞ´Ç°ÑØÖ¸ÕëµÄ¿é")
+				// 				PRINT_ERROR("æ²¡æœ‰â‘ å†™æ»¡äº†â‘¡æ²¡æœ‰ongoingå†™â‘¢æ²¡æœ‰ongoingæ“¦â‘£ä¸æ˜¯å†™å‰æ²¿æŒ‡é’ˆçš„å—")
 				// 			}else {
 				// 				flash_block_ID_type min_id = satisfying_blocks[0];
 
@@ -137,7 +137,7 @@ namespace SSD_Components
 
 
 							if (satisfying_blocks.empty()) {
-								PRINT_ERROR("Ã»ÓĞ¢ÙĞ´ÂúÁË¢ÚÃ»ÓĞongoingĞ´¢ÛÃ»ÓĞongoing²Á¢Ü²»ÊÇĞ´Ç°ÑØÖ¸ÕëµÄ¿é")
+								PRINT_ERROR("æ²¡æœ‰â‘ å†™æ»¡äº†â‘¡æ²¡æœ‰ongoingå†™â‘¢æ²¡æœ‰ongoingæ“¦â‘£ä¸æ˜¯å†™å‰æ²¿æŒ‡é’ˆçš„å—")
 							}else {
 								flash_block_ID_type min_id = satisfying_blocks[0];
 
@@ -281,7 +281,7 @@ namespace SSD_Components
 			//Stats::IO_Traffic_Array_Chip[gc_candidate_address.ChannelID][gc_candidate_address.ChipID] += 80;
 			//Stats::IO_Traffic_Array_Total += 80;
 			//if (gc_candidate_address.ChannelID == 0 && gc_candidate_address.ChipID == 0 && gc_candidate_address.DieID == 1 && gc_candidate_address.PlaneID == 1) {
-			//	std::cout << "×öGC" << Stats::IO_Traffic_Array[gc_candidate_address.ChannelID][gc_candidate_address.ChipID][gc_candidate_address.DieID][gc_candidate_address.PlaneID] << std::endl;
+			//	std::cout << "åšGC" << Stats::IO_Traffic_Array[gc_candidate_address.ChannelID][gc_candidate_address.ChipID][gc_candidate_address.DieID][gc_candidate_address.PlaneID] << std::endl;
 			//}
 
 			//address_mapping_unit->Set_barrier_for_accessing_physical_block_for_user_write(gc_candidate_address);//Lock the block, so no user request can intervene while the GC is progressing

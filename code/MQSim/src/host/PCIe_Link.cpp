@@ -69,7 +69,7 @@ namespace Host_Components
 				message = Message_buffer_toward_ssd_device.front();		//if message.address ,payload
 				Message_buffer_toward_ssd_device.pop();
 				//if (message->Address == 4112 && message->Payload == (void*)(intptr_t)(21159)) {
-				//	std::cout << "×·×ÙÊÂÎñ-PCIe_Link::Execute_simulator_event-DEVICE" << std::endl;
+				//	std::cout << "è¿½è¸ªäº‹åŠ¡-PCIe_Link::Execute_simulator_event-DEVICE" << std::endl;
 				//}
 				pcie_switch->Deliver_to_device(message);
 				if (Message_buffer_toward_ssd_device.size() > 0) {		

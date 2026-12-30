@@ -61,7 +61,7 @@ namespace SSD_Components
 		pcie_message->Type = Host_Components::PCIe_Message_Type::READ_REQ;
 		pcie_message->Destination = Host_Components::PCIe_Destination_Type::HOST;
 		pcie_message->Address = addresss;
-		pcie_message->Payload = (void*)(intptr_t)request_read_data_size;		//¼ÇÂ¼addressºÍpayload
+		pcie_message->Payload = (void*)(intptr_t)request_read_data_size;		//è®°å½•addresså’Œpayload
 		pcie_message->Payload_size = sizeof(request_read_data_size);
 		pcie_switch->Send_to_host(pcie_message);
 	}

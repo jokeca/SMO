@@ -31,11 +31,11 @@ namespace SSD_Components
 		/*Inconsistency*///gc_and_wl_unit->flash_controller->Change_fake_flash_page_status_for_preconditioning(page_address, lpa);
 
 		//if (page_address.ChannelID == 2 && page_address.ChipID == 1 && page_address.DieID == 0 && page_address.PlaneID == 1 && page_address.BlockID == 0 && page_address.PageID == 122) {
-		//	std::cout << "user-Ð´µÚ0¿é£¬122Ò³£¬Òªcheckgc" << std::endl;
+		//	std::cout << "user-å†™ç¬¬0å—ï¼Œ122é¡µï¼Œè¦checkgc" << std::endl;
 		//}
 
 		//if (lpa == 188714) {
-		//	std::cout << "userÐ´×ß188714" << std::endl;
+		//	std::cout << "userå†™èµ°188714" << std::endl;
 		//}
 
 		//The current write frontier block is written to the end
@@ -43,7 +43,7 @@ namespace SSD_Components
 			//Assign a new write frontier block
 			plane_record->Data_wf[stream_id] = plane_record->Get_a_free_block(stream_id, false);
 			//if (page_address.ChannelID == 2 && page_address.ChipID == 1 && page_address.DieID == 0 && page_address.PlaneID == 1 && plane_record->Data_wf[stream_id]->BlockID == 0) {
-			//	std::cout << "È¡µ½¸Ã255¿é--user_write" << std::endl;
+			//	std::cout << "å–åˆ°è¯¥255å—--user_write" << std::endl;
 			//}
 			gc_and_wl_unit->Check_gc_required(plane_record->Get_free_block_pool_size(), page_address);
 		}
@@ -78,20 +78,20 @@ namespace SSD_Components
 		page_address.PageID = plane_record->Data_wf[stream_id]->Current_page_write_index++;
 		program_transaction_issued(page_address);
 		//if (page_address.ChannelID == 2 && page_address.ChipID == 0 && page_address.DieID == 0 && page_address.PlaneID == 0 && page_address.BlockID == 0) {
-		//	std::cout << "¿´¿´Õâ¿éÉÏÓÐÊ²Ã´Ð´ÇëÇó£ºuser¡ªwrite-Allocate_block_and_page_in_plane_for_user_write" << page_address.PageID << std::endl;
+		//	std::cout << "çœ‹çœ‹è¿™å—ä¸Šæœ‰ä»€ä¹ˆå†™è¯·æ±‚ï¼šuserâ€”write-Allocate_block_and_page_in_plane_for_user_write" << page_address.PageID << std::endl;
 		//}
 
 		//if (page_address.ChannelID == 2 && page_address.ChipID == 0 && page_address.DieID == 0 && page_address.PlaneID == 0 && page_address.BlockID == 510 && page_address.PageID == 127) {
-		//	std::cout << "·ÖÅäµÚ510¿é£¬127Ò³Ê±£¬Òªcheckgc" << std::endl;
+		//	std::cout << "åˆ†é…ç¬¬510å—ï¼Œ127é¡µæ—¶ï¼Œè¦checkgc" << std::endl;
 		//}
 
 		/*Inconsistency*/this->gc_and_wl_unit->flash_controller->Change_flash_page_status_for_preconditioning(page_address, lpa);
 
 		/*if (page_address.ChannelID == 2 && page_address.ChipID == 1 && page_address.DieID == 0 && page_address.PlaneID == 1 && page_address.BlockID == 0 && page_address.PageID == 122) {
-			std::cout << "online-Ð´µÚ0¿é£¬122Ò³£¬Òªcheckgc" << std::endl;
+			std::cout << "online-å†™ç¬¬0å—ï¼Œ122é¡µï¼Œè¦checkgc" << std::endl;
 		}*/
 		//if (lpa == 188714) {
-		//	std::cout << "online_readÐ´×ß188714" << std::endl;
+		//	std::cout << "online_readå†™èµ°188714" << std::endl;
 		//}
 		//The current write frontier block is written to the end
 		if (plane_record->Data_wf[stream_id]->Current_page_write_index == pages_no_per_block) {
@@ -120,10 +120,10 @@ namespace SSD_Components
 		/*Inconsistency*///this->gc_and_wl_unit->flash_controller->Change_fake_flash_page_status_for_preconditioning(page_address, lpa);
 
 		//if (page_address.ChannelID == 1 && page_address.ChipID == 0 && page_address.DieID == 1 && page_address.PlaneID == 0 && page_address.BlockID == 0) {
-		//	std::cout << "gc-Ð´µÚ0¿é£¬122Ò³£¬Òªcheckgc,lpaÎª£º" << lpa << std::endl;
+		//	std::cout << "gc-å†™ç¬¬0å—ï¼Œ122é¡µï¼Œè¦checkgc,lpaä¸ºï¼š" << lpa << std::endl;
 		//}
 		/*if (lpa == 1074065) {
-			std::cout << "gcÐ´¸ÃÊý¾Ý£¬µØÖ··ÖÅäÎª£º" << page_address.ChannelID << page_address.ChipID << page_address.DieID << page_address.PlaneID << page_address.BlockID << "|" << page_address.PageID << std::endl;
+			std::cout << "gcå†™è¯¥æ•°æ®ï¼Œåœ°å€åˆ†é…ä¸ºï¼š" << page_address.ChannelID << page_address.ChipID << page_address.DieID << page_address.PlaneID << page_address.BlockID << "|" << page_address.PageID << std::endl;
 		}*/
 
 		//The current write frontier block is written to the end
@@ -132,7 +132,7 @@ namespace SSD_Components
 			plane_record->GC_wf[stream_id] = plane_record->Get_a_free_block(stream_id, false);
 
 			/*if (page_address.ChannelID == 1 && page_address.ChipID == 0 && page_address.DieID == 1 && page_address.PlaneID == 0 && plane_record->GC_wf[stream_id]->BlockID == 0) {
-				std::cout << "gc³ØÑ¡ÖÐÁËÒ»¸öÐÂµÄ£¬µÚ0¿é" << std::endl;
+				std::cout << "gcæ± é€‰ä¸­äº†ä¸€ä¸ªæ–°çš„ï¼Œç¬¬0å—" << std::endl;
 			}*/
 
 			gc_and_wl_unit->Check_gc_required(plane_record->Get_free_block_pool_size(), page_address);
@@ -160,7 +160,7 @@ namespace SSD_Components
 			page_addresses[i].PageID = plane_record->Data_wf[stream_id]->Current_page_write_index++;
 
 			/*if (plane_address.ChannelID == 2 && plane_address.ChipID == 0 && plane_address.DieID == 0 && plane_address.PlaneID == 0 && plane_record->Data_wf[stream_id]->BlockID == 0) {
-				std::cout << "¿ªÊ¼Ìî2,0,0,0,0¿é,µÚ" << page_addresses[i].PageID << "Ò³" << std::endl;
+				std::cout << "å¼€å§‹å¡«2,0,0,0,0å—,ç¬¬" << page_addresses[i].PageID << "é¡µ" << std::endl;
 			}*/
 			plane_record->Check_bookkeeping_correctness(page_addresses[i]);
 		}
@@ -191,7 +191,7 @@ namespace SSD_Components
 		program_transaction_issued(page_address);
 
 		//if (page_address.ChannelID == 2 && page_address.ChipID == 0 && page_address.DieID == 0 && page_address.PlaneID == 0 && page_address.BlockID == 0) {
-		//	std::cout << "¿´¿´Õâ¿éÉÏÓÐÊ²Ã´Ð´ÇëÇó£ºtransalation¡ªwrite-" << page_address.PageID << std::endl;
+		//	std::cout << "çœ‹çœ‹è¿™å—ä¸Šæœ‰ä»€ä¹ˆå†™è¯·æ±‚ï¼štransalationâ€”write-" << page_address.PageID << std::endl;
 		//}
 
 		/*Inconsistency*///this->gc_and_wl_unit->flash_controller->Change_fake_flash_page_status_for_preconditioning(page_address, mvpn);
@@ -201,7 +201,7 @@ namespace SSD_Components
 			//Assign a new write frontier block
 			plane_record->Translation_wf[streamID] = plane_record->Get_a_free_block(streamID, true);
 			/*if (page_address.ChannelID == 2 && page_address.ChipID == 1 && page_address.DieID == 0 && page_address.PlaneID == 1 && plane_record->GC_wf[streamID]->BlockID == 0) {
-				std::cout << "È¡µ½¸Ã255¿é--translate_write" << std::endl;
+				std::cout << "å–åˆ°è¯¥255å—--translate_write" << std::endl;
 			}*/
 			if (!is_for_gc) {
 				gc_and_wl_unit->Check_gc_required(plane_record->Get_free_block_pool_size(), page_address);
@@ -243,7 +243,7 @@ namespace SSD_Components
 		Stats::Block_erase_histogram[block_address.ChannelID][block_address.ChipID][block_address.DieID][block_address.PlaneID][block->Erase_count]--;
 		
 		/*if (block_address.ChannelID == 1 && block_address.ChipID == 0 && block_address.DieID == 1 && block_address.PlaneID == 0 && block_address.BlockID == 0) {
-			std::cout << "²Á³ý1|0|1|0|0¿é" << std::endl;
+			std::cout << "æ“¦é™¤1|0|1|0|0å—" << std::endl;
 		}*/
 
 		block->Erase();

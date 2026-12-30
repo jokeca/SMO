@@ -94,11 +94,11 @@ void configure_resident() {
     std::sort(conditions.begin(), conditions.end(), [](const Condition& a, const Condition& b) {
         return a.pe != b.pe ? a.pe < b.pe : a.retention_months < b.retention_months;
     });
-    std::ifstream file(setting("SMO_FIRST_WRITES"));
+    std::ifstream file(setting("NAND_FIRST_WRITES"));
     std::string line;
     const std::vector<std::string> header{"flow", "lpa", "first_write_request"};
     if (!std::getline(file, line) || fields(line) != header)
-        throw std::invalid_argument("SMO_FIRST_WRITES must contain flow,lpa,first_write_request");
+        throw std::invalid_argument("NAND_FIRST_WRITES must contain flow,lpa,first_write_request");
     while (std::getline(file, line)) {
         const auto row = fields(line);
         if (row.size() != header.size()) throw std::invalid_argument("Invalid first-write row: " + line);
@@ -107,7 +107,7 @@ void configure_resident() {
         if (ordinal == 0 || !first_writes.emplace(key, ordinal).second)
             throw std::invalid_argument("Duplicate page or zero request ordinal in first-write table: " + line);
     }
-    if (file.bad()) throw std::runtime_error("Error while reading SMO_FIRST_WRITES");
+    if (file.bad()) throw std::runtime_error("Error while reading NAND_FIRST_WRITES");
 }
 
 size_t resident_cell(uint64_t flow_key, uint64_t lpa) {
@@ -120,18 +120,18 @@ size_t resident_cell(uint64_t flow_key, uint64_t lpa) {
 }
 
 void configure() {
-    const std::string table = setting("SMO_RETRY_TABLE");
+    const std::string table = setting("NAND_RETRY_TABLE");
     if (!table.empty()) {
-        const std::string mode = setting("SMO_RETRY_MODE");
+        const std::string mode = setting("NAND_RETRY_MODE");
         if (mode != "full" && mode != "reduced")
-            throw std::invalid_argument("Set SMO_RETRY_MODE to full or reduced");
-        serial_ns = integer(setting("SMO_RETRY_SERIAL_NS", "90000"));
-        prep_ns = integer(setting("SMO_RETRY_PREP_NS", "5000"));
-        saving_ns = integer(setting("SMO_RETRY_SAVING_NS", "41000"));
+            throw std::invalid_argument("Set NAND_RETRY_MODE to full or reduced");
+        serial_ns = integer(setting("NAND_RETRY_SERIAL_NS", "90000"));
+        prep_ns = integer(setting("NAND_RETRY_PREP_NS", "5000"));
+        saving_ns = integer(setting("NAND_RETRY_SAVING_NS", "41000"));
         if (saving_ns == 0 || saving_ns > serial_ns || prep_ns > saving_ns)
             throw std::invalid_argument("Require 0 <= prep <= saving <= serial and saving > 0");
-        seed = integer(setting("SMO_RETRY_SEED", "1"));
-        const std::string override_threshold = setting("SMO_RETRY_THRESHOLD");
+        seed = integer(setting("NAND_RETRY_SEED", "1"));
+        const std::string override_threshold = setting("NAND_RETRY_THRESHOLD");
         threshold = override_threshold.empty() ? double(prep_ns) / saving_ns : probability(override_threshold);
 
         std::ifstream file(table);
@@ -153,15 +153,15 @@ void configure() {
             conditions.push_back({pe, months, physical, mode == "full" ? physical : reconstructed, 0, 0});
         }
         if (conditions.empty()) throw std::invalid_argument("Empty retry table: " + table);
-        const auto profile = setting("SMO_RETRY_PROFILE", "event");
-        if (profile != "event" && profile != "resident") throw std::invalid_argument("Unknown SMO_RETRY_PROFILE: " + profile);
+        const auto profile = setting("NAND_RETRY_PROFILE", "event");
+        if (profile != "event" && profile != "resident") throw std::invalid_argument("Unknown NAND_RETRY_PROFILE: " + profile);
         resident = profile == "resident";
         if (resident) configure_resident();
-        const std::string summary_path = setting("SMO_RETRY_SUMMARY", "retry_summary.csv");
+        const std::string summary_path = setting("NAND_RETRY_SUMMARY", "retry_summary.csv");
         open_output(summary, summary_path);
         open_output(cell_output, summary_path + ".cells.csv");
     }
-    const std::string host_path = setting("SMO_HOST_IO");
+    const std::string host_path = setting("NAND_HOST_IO");
     if (!host_path.empty()) {
         open_output(host_io, host_path);
         host_io << "flow,request,read,arrival_ns,enqueue_ns,completion_ns,bytes\n";

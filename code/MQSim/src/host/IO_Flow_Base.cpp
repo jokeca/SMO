@@ -159,7 +159,7 @@ IO_Flow_Base::IO_Flow_Base(const sim_object_id_type &name, uint16_t flow_id, LHA
 		if (enabled_logging) {
 			log_file.open(logging_file_path, std::ofstream::out);
 		}
-		/**/log_file << "µ½´ïÊ±¼ä(ns)\t" << "ÅÅ¶ÓÊ±¼ä(ns)\t" << "ReponseTime(us)\t" << "EndToEndDelay(us)" << std::endl;
+		/**/log_file << "åˆ°è¾¾æ—¶é—´(ns)\t" << "æŽ’é˜Ÿæ—¶é—´(ns)\t" << "ReponseTime(us)\t" << "EndToEndDelay(us)" << std::endl;
 
 		//log_file << "SimulationTime(us)\t" << "ReponseTime(us)\t" << "EndToEndDelay(us)"<< std::endl;
 		STAT_sum_device_response_time_short_term = 0;
@@ -479,8 +479,8 @@ IO_Flow_Base::IO_Flow_Base(const sim_object_id_type &name, uint16_t flow_id, LHA
 					request->Enqueue_time = Simulator->Time();
 
 					//if (request->Arrival_time == 1455618852660009984) {
-					//	std::cout << "×·×ÙÊÂÎñ-Submit_io_request" << std::endl;
-					//	std::cout << "µØÖ·£º" << nvme_queue_pair.Submission_tail_register_address_on_device << "::Öµ£º" << nvme_queue_pair.Submission_queue_tail << std::endl;
+					//	std::cout << "è¿½è¸ªäº‹åŠ¡-Submit_io_request" << std::endl;
+					//	std::cout << "åœ°å€ï¼š" << nvme_queue_pair.Submission_tail_register_address_on_device << "::å€¼ï¼š" << nvme_queue_pair.Submission_queue_tail << std::endl;
 					//}
 					pcie_root_complex->Write_to_device(nvme_queue_pair.Submission_tail_register_address_on_device, nvme_queue_pair.Submission_queue_tail);//Based on NVMe protocol definition, the updated tail pointer should be informed to the device
 				}

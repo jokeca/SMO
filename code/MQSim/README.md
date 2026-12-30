@@ -10,22 +10,22 @@ The supplied workload turns the device data cache off. GCC reports five missing-
 
 ## Native interface
 
-MQSim accepts `./MQSim -i device.xml -w workload.xml`. The workload XML must refer to an existing MQSim trace and specify its request count. Use one NVMe scenario per process and a separate working directory for each run. Relative paths are resolved from the working directory. The retry extension is enabled at runtime when `SMO_RETRY_TABLE` is set.
+MQSim accepts `./MQSim -i device.xml -w workload.xml`. The workload XML must refer to an existing MQSim trace and specify its request count. Use one NVMe scenario per process and a separate working directory for each run. Relative paths are resolved from the working directory. The retry extension is enabled at runtime when `NAND_RETRY_TABLE` is set.
 
 | Environment variable | Meaning |
 | --- | --- |
-| `SMO_RETRY_TABLE` | CSV starting with `pe,retention_months,full,reduced`. |
-| `SMO_RETRY_MODE` | Controller probability column, either `full` or `reduced`. |
-| `SMO_RETRY_SEED` | Seed shared by both runs of a pair. |
-| `SMO_RETRY_THRESHOLD` | Prepare when the controller probability is at least this threshold. The default is the preparation cost divided by the overlap. |
-| `SMO_RETRY_PROFILE` | `event` for per-read sampling (default), or `resident` for conditions assigned by logical address. |
-| `SMO_FIRST_WRITES` | Required for `resident`. CSV with `flow,lpa,first_write_request` and one-based request ordinals. |
-| `SMO_VALID_PREFILL` | Set to `1` for valid-page preconditioning with page-level mapping. |
-| `SMO_RETRY_SERIAL_NS` | Additional cost of an unprepared retry, default 90,000 ns. |
-| `SMO_RETRY_PREP_NS` | Cost of preparing, default 5,000 ns. |
-| `SMO_RETRY_SAVING_NS` | Gross overlap on a prepared retry, default 41,000 ns. |
-| `SMO_RETRY_SUMMARY` | Aggregate counters, default `retry_summary.csv`. Per-condition counts use the same path with `.cells.csv` appended. |
-| `SMO_HOST_IO` | Optional CSV of request arrivals, enqueue times and completions in nanoseconds. |
+| `NAND_RETRY_TABLE` | CSV starting with `pe,retention_months,full,reduced`. |
+| `NAND_RETRY_MODE` | Controller probability column, either `full` or `reduced`. |
+| `NAND_RETRY_SEED` | Seed shared by both runs of a pair. |
+| `NAND_RETRY_THRESHOLD` | Prepare when the controller probability is at least this threshold. The default is the preparation cost divided by the overlap. |
+| `NAND_RETRY_PROFILE` | `event` for per-read sampling (default), or `resident` for conditions assigned by logical address. |
+| `NAND_FIRST_WRITES` | Required for `resident`. CSV with `flow,lpa,first_write_request` and one-based request ordinals. |
+| `NAND_VALID_PREFILL` | Set to `1` for valid-page preconditioning with page-level mapping. |
+| `NAND_RETRY_SERIAL_NS` | Additional cost of an unprepared retry, default 90,000 ns. |
+| `NAND_RETRY_PREP_NS` | Cost of preparing, default 5,000 ns. |
+| `NAND_RETRY_SAVING_NS` | Gross overlap on a prepared retry, default 41,000 ns. |
+| `NAND_RETRY_SUMMARY` | Aggregate counters, default `retry_summary.csv`. Per-condition counts use the same path with `.cells.csv` appended. |
+| `NAND_HOST_IO` | Optional CSV of request arrivals, enqueue times and completions in nanoseconds. |
 
 ## How the paired simulation works
 

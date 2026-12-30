@@ -11,7 +11,7 @@ The offline experiments compare predictions with measurements withheld from fitt
 | [data/](data/README.md) | 289 measured entries, condition labels, matrix metadata and a validation plan template |
 | [tools/](tools/README.md) | Coverage-aware selection, randomized baselines, reconstruction models and independent validation |
 | [code/](code/README.md) | MQSim source, SSD configuration, paired replay runner and 660 reference comparisons |
-| [trace/](trace/README.md) | A runnable example, the 11 study workload IDs, source formats, conversion scripts and file checksums |
+| [trace/](trace/README.md) | All 11 study workloads in compressed parts, an offline restore script, source formats and a synthetic example |
 
 ## Quick start
 
@@ -46,16 +46,15 @@ The validation experiment fits a connected backbone of `rows + columns − 1` en
 
 ## Replay the study workloads
 
-The study covers three SYSTOR VDI LUNs, four MSR Cambridge volumes and four Alibaba Cloud disks. Their 5,841,838 requests are replayed over the complete selected windows. The two replay rates require 328 MiB of trace files, which are stored separately. The [trace guide](trace/README.md) lists the exact windows, source links and instructions for converting a local copy.
-
-To replay one Full/Reduced pair from an MSR archive, place `msr.zip` under the source directory and run the following commands.
+The study covers three SYSTOR VDI LUNs, four MSR Cambridge volumes and four Alibaba Cloud disks. Their 5,841,838 requests are replayed over the complete selected windows. The [workload parts](trace/workloads/) include all 11 native traces and three inverse address maps. After the quick start, restore the two arrival schedules and run one Full/Reduced pair. No additional trace download is needed.
 
 ```bash
-python trace/prepare.py --source-root /path/to/archive --traces msrc_rsrch2
-python trace/prepare.py --verify
-python code/run_pairs.py --traces msrc_rsrch2
+python trace/restore.py
+python code/run_pairs.py --traces ali569
 python code/verify.py --results output/study/results/paired.csv
 ```
+
+The [restore script](trace/restore.py) uses Python's standard library and checks every reconstructed file against the study manifest. Allow at least 350 MiB of free space for the restored inputs. The [trace guide](trace/README.md) documents the windows, sources and conversion rules.
 
 For a complete set of prepared inputs in `trace/inputs/`, run the full evaluation with the commands below. The defaults use one simulator process at a time. See the [replay guide](code/README.md) for external input directories, individual factors and resource limits.
 

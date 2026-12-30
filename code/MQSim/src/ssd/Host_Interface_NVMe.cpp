@@ -78,7 +78,7 @@ inline void Input_Stream_Manager_NVMe::Handle_new_arrived_request(User_Request *
 	}
 
 	//if (std::stoi(request->ID) == 1651485) {
-	//	std::cout << "²âÊÔ²âÊÔ" << std::endl;
+	//	std::cout << "æµ‹è¯•æµ‹è¯•" << std::endl;
 	//}
 
 	if (request->Type == UserRequestType::READ)
@@ -100,7 +100,7 @@ inline void Input_Stream_Manager_NVMe::Handle_new_arrived_request(User_Request *
 inline void Input_Stream_Manager_NVMe::Handle_arrived_write_data(User_Request *request)
 {
 	//if (request->STAT_InitiationTime == ) {
-	//	std::cout << "×·×ÙÊÂÎñ-Handle_arrived_write_data" << std::endl;
+	//	std::cout << "è¿½è¸ªäº‹åŠ¡-Handle_arrived_write_data" << std::endl;
 	//}
 	segment_user_request(request);			
 	((Host_Interface_NVMe *)host_interface)->broadcast_user_request_arrival_signal(request);		//handle_user_request_arrived_signal
